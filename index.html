@@ -73,6 +73,9 @@
 </head>
 <body>
 
+  <!-- Ultra-thin Solid Navy Reading Progress -->
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
   <!-- ===== HEADER ===== -->
   <header class="site-header">
     <div class="container nav-inner">
@@ -82,9 +85,10 @@
 
       <nav class="nav-links" aria-label="Ana Menü">
         <a href="#hizmetler">Hizmet Kataloğu</a>
+        <a href="#sektorler">Sektörler</a>
         <a href="#urunler">Özel Ürünler</a>
         <a href="#surec">Süreç</a>
-        <a href="#neden-arfcode">Neden ARFCODE</a>
+        <a href="#sss">SSS</a>
         <a href="#iletisim">İletişim</a>
       </nav>
 
@@ -668,6 +672,227 @@
       </div>
     </section>
 
+    <!-- ===== SECTOR SOLUTION CONFIGURATOR ===== -->
+    <section id="sektorler" class="section section-bordered">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="mono-label">Sektörel Mimari</div>
+            <h2>Sektörünüze göre <span class="serif-accent">bütünleşik</span> çözüm paketleri.</h2>
+          </div>
+          <p>
+            İşletme türünüzü seçin; yazılım, yapay zekâ, otomasyon ve dijital görünürlüğü tek bir akışta nasıl birleştirdiğimizi görün.
+          </p>
+        </div>
+
+        <div class="sector-tabs" role="tablist" aria-label="Sektör Seçimi" data-reveal>
+          <button type="button" class="sector-tab is-active" role="tab" aria-selected="true" data-sector="sector-edu">Eğitim &amp; Dershane</button>
+          <button type="button" class="sector-tab" role="tab" aria-selected="false" data-sector="sector-horeca">Restoran &amp; Kafe</button>
+          <button type="button" class="sector-tab" role="tab" aria-selected="false" data-sector="sector-ecom">E-Ticaret &amp; Perakende</button>
+          <button type="button" class="sector-tab" role="tab" aria-selected="false" data-sector="sector-service">Otel, Klinik &amp; Hizmet</button>
+          <button type="button" class="sector-tab" role="tab" aria-selected="false" data-sector="sector-corp">Kurumsal &amp; Çok Şubeli</button>
+        </div>
+
+        <div class="sector-stage" data-reveal>
+          <!-- 1. Eğitim -->
+          <div class="sector-panel is-active" id="sector-edu" role="tabpanel">
+            <div class="sector-info">
+              <div>
+                <div class="mono-label">Paket 01 — Eğitim Kurumları</div>
+                <h3>Okul, Dershane ve Eğitim Koçluğu Altyapısı</h3>
+                <p>Öğrenci kayıtlarından taksit yönetimine, özel ders programlamadan veli bilgilendirmesine kadar tüm akademik ve finansal süreçleri tek panelde toplayın.</p>
+                <ul class="sector-checklist">
+                  <li>DershaneERP yönetim paneli</li>
+                  <li>Veli &amp; öğretmen portalı</li>
+                  <li>Taksit ve ödeme takibi</li>
+                  <li>Ders &amp; özel ders programlama</li>
+                  <li>Sınav ve kazanım raporları</li>
+                  <li>Kurumsal web &amp; yerel SEO</li>
+                </ul>
+              </div>
+              <div>
+                <a href="#iletisim" class="btn btn-primary btn-sm" data-sector-inquire="edtech" data-sector-label="Eğitim & Dershane Çözüm Paketi">Bu paket için teklif al →</a>
+              </div>
+            </div>
+            <div class="sector-blueprint">
+              <div class="blueprint-header"><span>Sistem Akış Şeması</span><span>Eğitim</span></div>
+              <div class="blueprint-node is-primary">
+                <div><strong>DershaneERP Çekirdeği</strong><span>Öğrenci, sınıf, müfredat ve finans</span></div>
+                <span class="blueprint-badge">MERKEZ</span>
+              </div>
+              <div class="blueprint-connector"></div>
+              <div class="blueprint-node">
+                <div><strong>Veli &amp; Öğretmen Portalı</strong><span>Anlık devamsızlık, sınav ve ödev akışı</span></div>
+                <span class="blueprint-badge">WEB / MOBİL</span>
+              </div>
+              <div class="blueprint-connector"></div>
+              <div class="blueprint-node">
+                <div><strong>Otomatik Bildirim &amp; WhatsApp</strong><span>Taksit hatırlatma ve ders sonu bilgi</span></div>
+                <span class="blueprint-badge">OTOMASYON</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Restoran & Kafe -->
+          <div class="sector-panel" id="sector-horeca" role="tabpanel">
+            <div class="sector-info">
+              <div>
+                <div class="mono-label">Paket 02 — Yeme &amp; İçme</div>
+                <h3>Restoran, Kafe ve Masa Üstü Dijital Deneyim</h3>
+                <p>Logonuza özel NFC/QR masa standlarıyla menü, Google yorum ve Instagram trafiğinizi fiziksel masadan doğrudan dijitale bağlayın.</p>
+                <ul class="sector-checklist">
+                  <li>QR &amp; NFC dijital menü sitesi</li>
+                  <li>Logolu NFC masa standları</li>
+                  <li>Google yorum NFC &amp; QR ürünleri</li>
+                  <li>WhatsApp AI sipariş &amp; rezervasyon</li>
+                  <li>Instagram &amp; Reels içerik yönetimi</li>
+                  <li>Google Harita yerel SEO</li>
+                </ul>
+              </div>
+              <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <a href="#iletisim" class="btn btn-primary btn-sm" data-sector-inquire="nfc" data-sector-label="Restoran & Kafe Dijital Paketi">Bu paket için teklif al →</a>
+                <a href="menu-demo.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Canlı Menü Demosu</a>
+              </div>
+            </div>
+            <div class="sector-blueprint">
+              <div class="blueprint-header"><span>Müşteri Deneyim Akışı</span><span>HORECA</span></div>
+              <div class="blueprint-node is-primary">
+                <div><strong>Logolu NFC &amp; QR Stand</strong><span>Masada tek dokunuşla erişim</span></div>
+                <span class="blueprint-badge">FİZİKSEL</span>
+              </div>
+              <div class="blueprint-connector"></div>
+              <div class="blueprint-node">
+                <div><strong>Hızlı Dijital Menü</strong><span>Anlık fiyat ve ürün güncelleme</span></div>
+                <span class="blueprint-badge">WEB</span>
+              </div>
+              <div class="blueprint-connector"></div>
+              <div class="blueprint-node">
+                <div><strong>Google Yorum &amp; Instagram</strong><span>Organik puan ve takipçi artışı</span></div>
+                <span class="blueprint-badge">BÜYÜME</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. E-Ticaret -->
+          <div class="sector-panel" id="sector-ecom" role="tabpanel">
+            <div class="sector-info">
+              <div>
+                <div class="mono-label">Paket 03 — Online Satış</div>
+                <h3>E-Ticaret, Sanal POS ve Akıllı Stok Altyapısı</h3>
+                <p>Yüksek hızlı satış sitesi, güvenli ödeme kuruluşu entegrasyonları, e-fatura ve 7/24 WhatsApp AI satış desteğiyle dönüşümü artırın.</p>
+                <ul class="sector-checklist">
+                  <li>Özel e-ticaret &amp; yönetim paneli</li>
+                  <li>Sanal POS &amp; ödeme entegrasyonu</li>
+                  <li>Stok ve ürün takip sistemi</li>
+                  <li>E-fatura &amp; e-dönüşüm bağlantısı</li>
+                  <li>WhatsApp AI sipariş asistanı</li>
+                  <li>Dijital reklam &amp; SEO optimizasyonu</li>
+                </ul>
+              </div>
+              <div>
+                <a href="#iletisim" class="btn btn-primary btn-sm" data-sector-inquire="ecommerce" data-sector-label="E-Ticaret & Ödeme Altyapısı Paketi">Bu paket için teklif al →</a>
+              </div>
+            </div>
+            <div class="sector-blueprint">
+              <div class="blueprint-header"><span>Satış &amp; Operasyon Akışı</span><span>E-TİCARET</span></div>
+              <div class="blueprint-node is-primary">
+                <div><strong>E-Ticaret &amp; Ödeme Motoru</strong><span>Sanal POS, sepet ve kampanya kurgusu</span></div>
+                <span class="blueprint-badge">SATIŞ</span>
+              </div>
+              <div class="blueprint-connector"></div>
+              <div class="blueprint-node">
+                <div><strong>Stok &amp; Sipariş Yönetimi</strong><span>Anlık envanter düşümü ve kargo takibi</span></div>
+                <span class="blueprint-badge">OPERASYON</span>
+              </div>
+              <div class="blueprint-connector"></div>
+              <div class="blueprint-node">
+                <div><strong>E-Fatura &amp; WhatsApp AI</strong><span>Otomatik faturalama ve 7/24 destek</span></div>
+                <span class="blueprint-badge">ENTEGRASYON</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Otel, Klinik & Hizmet -->
+          <div class="sector-panel" id="sector-service" role="tabpanel">
+            <div class="sector-info">
+              <div>
+                <div class="mono-label">Paket 04 — Randevu &amp; Rezervasyon</div>
+                <h3>Otel, Klinik ve Hizmet İşletmeleri İçin Dijital Akış</h3>
+                <p>Müşterilerinizin 7/24 online veya WhatsApp üzerinden randevu ve rezervasyon oluşturabildiği kesintisiz bir karşılama sistemi kurun.</p>
+                <ul class="sector-checklist">
+                  <li>Kurumsal / turizm web sitesi</li>
+                  <li>Online randevu &amp; rezervasyon</li>
+                  <li>Yapay zekâ destekli randevu botu</li>
+                  <li>Sesli mesaj algılama &amp; yanıtlama</li>
+                  <li>Google İşletme Profili &amp; Harita SEO</li>
+                  <li>Müşteri takip &amp; hatırlatma SMS</li>
+                </ul>
+              </div>
+              <div>
+                <a href="#iletisim" class="btn btn-primary btn-sm" data-sector-inquire="ai" data-sector-label="Otel, Klinik & Hizmet Randevu Paketi">Bu paket için teklif al →</a>
+              </div>
+            </div>
+            <div class="sector-blueprint">
+              <div class="blueprint-header"><span>Rezervasyon Akışı</span><span>HİZMET</span></div>
+              <div class="blueprint-node is-primary">
+                <div><strong>Web &amp; WhatsApp AI Karşılama</strong><span>7/24 soru-cevap ve müsaitlik kontrolü</span></div>
+                <span class="blueprint-badge">AI ASİSTAN</span>
+              </div>
+              <div class="blueprint-connector"></div>
+              <div class="blueprint-node">
+                <div><strong>Online Randevu Takvimi</strong><span>Çakışmasız planlama ve otomatik onay</span></div>
+                <span class="blueprint-badge">REZERVASYON</span>
+              </div>
+              <div class="blueprint-connector"></div>
+              <div class="blueprint-node">
+                <div><strong>CRM &amp; Google Yorum NFC</strong><span>Müşteri sadakati ve yerel görünürlük</span></div>
+                <span class="blueprint-badge">CRM / SEO</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Kurumsal & Çok Şubeli -->
+          <div class="sector-panel" id="sector-corp" role="tabpanel">
+            <div class="sector-info">
+              <div>
+                <div class="mono-label">Paket 05 — Kurumsal Mimari</div>
+                <h3>Çok Şubeli İşletme Otomasyonu ve Özel Entegrasyon</h3>
+                <p>Farklı departman ve yazılımlar arasında dağılan verileri API entegrasyonları ve özel yönetim panelleriyle tek merkezde birleştirin.</p>
+                <ul class="sector-checklist">
+                  <li>Özel ERP &amp; CRM geliştirme</li>
+                  <li>Şube ve personel yönetimi</li>
+                  <li>Gelir-gider &amp; otomatik raporlama</li>
+                  <li>API &amp; web servis entegrasyonları</li>
+                  <li>Yapay zekâ destekli veri analizi</li>
+                  <li>iOS / Android kurumsal mobil uygulama</li>
+                </ul>
+              </div>
+              <div>
+                <a href="#iletisim" class="btn btn-primary btn-sm" data-sector-inquire="integration" data-sector-label="Kurumsal & Çok Şubeli Otomasyon Paketi">Bu paket için teklif al →</a>
+              </div>
+            </div>
+            <div class="sector-blueprint">
+              <div class="blueprint-header"><span>Kurumsal Sistem Mimarisi</span><span>ENTERPRISE</span></div>
+              <div class="blueprint-node is-primary">
+                <div><strong>Özel Yönetim Paneli (ERP/CRM)</strong><span>Tüm şubeler ve ekipler tek ekranda</span></div>
+                <span class="blueprint-badge">YÖNETİM</span>
+              </div>
+              <div class="blueprint-connector"></div>
+              <div class="blueprint-node">
+                <div><strong>API &amp; Üçüncü Taraf Bağlantıları</strong><span>Ödeme, e-fatura, SMS ve WhatsApp</span></div>
+                <span class="blueprint-badge">API BUS</span>
+              </div>
+              <div class="blueprint-connector"></div>
+              <div class="blueprint-node">
+                <div><strong>AI Veri Analizi &amp; Raporlama</strong><span>Yönetici özetleri ve anlık metrikler</span></div>
+                <span class="blueprint-badge">ANALİTİK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== FLAGSHIP PRODUCTS ===== -->
     <section id="urunler" class="section section-bordered section-subtle">
       <div class="container">
@@ -690,6 +915,11 @@
             <div class="product-body">
               <div class="product-kicker">Ürün 01 — Eğitim Teknolojileri</div>
               <h3>DershaneERP</h3>
+              <div class="product-tags">
+                <span class="product-tag">Web &amp; Mobil</span>
+                <span class="product-tag">Veli Portalı</span>
+                <span class="product-tag">Taksit &amp; Sınav</span>
+              </div>
               <p>
                 Okul, dershane ve eğitim kurumları için öğrenci, veli, öğretmen, ödeme ve ders programı yönetim sistemi.
               </p>
@@ -710,6 +940,11 @@
             <div class="product-body">
               <div class="product-kicker">Ürün 02 — Yapay Zekâ Asistanı</div>
               <h3>WhatsApp AI Sipariş Hattı</h3>
+              <div class="product-tags">
+                <span class="product-tag">7/24 Otonom</span>
+                <span class="product-tag">Sesli Mesaj</span>
+                <span class="product-tag">CRM/ERP Bağlantısı</span>
+              </div>
               <p>
                 Müşterilerin WhatsApp üzerinden sipariş, randevu ve bilgi taleplerini yapay zekâ destekli şekilde karşılamaya yönelik sistem.
               </p>
@@ -743,6 +978,11 @@
             <div class="product-body">
               <div class="product-kicker">Ürün 03 — Fiziksel &amp; Dijital</div>
               <h3>Akıllı NFC &amp; QR İşletme Ürünleri</h3>
+              <div class="product-tags">
+                <span class="product-tag">Logolu Üretim</span>
+                <span class="product-tag">NFC &amp; QR</span>
+                <span class="product-tag">Google Yorum</span>
+              </div>
               <p>
                 Google yorum, Instagram ve dijital menü bağlantılarını fiziksel işletme ortamına taşıyan özel tasarım ürünler.
               </p>
@@ -857,6 +1097,86 @@
       </div>
     </section>
 
+    <!-- ===== EDITORIAL FAQ ===== -->
+    <section id="sss" class="section section-bordered">
+      <div class="container">
+        <div class="faq-layout">
+          <div data-reveal>
+            <div class="mono-label">Sıkça Sorulan Sorular</div>
+            <h2 style="font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1.15; margin: 14px 0 16px;">
+              Karar vermeden önce bilmeniz gerekenler.
+            </h2>
+            <p style="color: var(--ink-muted); font-size: 0.96rem; line-height: 1.65; margin-bottom: 24px;">
+              Aklınıza takılan farklı bir teknik veya ticari soru varsa doğrudan WhatsApp üzerinden yazabilirsiniz.
+            </p>
+            <a href="https://wa.me/905384478018" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">WhatsApp'tan Sorun</a>
+          </div>
+
+          <div class="faq-list" data-reveal>
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>Projeler ortalama ne kadar sürede teslim ediliyor?</span>
+                <span class="faq-icon">−</span>
+              </button>
+              <div class="faq-panel">
+                Kurumsal web siteleri ve NFC/QR çözümleri genellikle 1–2 hafta içinde yayına alınır. Özel ERP, mobil uygulama veya çoklu entegrasyon içeren yazılım projelerinde kapsam analizinden sonra aşamalı teslim takvimi (genellikle 3–8 hafta) netleştirilir.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Mevcut muhasebe, e-fatura veya ödeme sistemlerimizle entegrasyon yapılabiliyor mu?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Evet. Sanal POS, ödeme kuruluşları, e-fatura/e-imza sistemleri, SMS, e-posta, WhatsApp ve üçüncü taraf ERP/CRM yazılımlarıyla API ve web servisleri üzerinden tam entegrasyon sağlıyoruz.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>DershaneERP kurumumuzun kendi işleyişine göre özelleştirilebilir mi?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Evet. Öğrenci kayıt, taksit, öğretmen branş programı, özel ders çizelgesi, müfredat kazanım takibi ve veli portalı modülleri okul, dershane veya eğitim koçluğu yapınıza göre uyarlanabilir.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>WhatsApp yapay zekâ asistanı sesli mesajları da anlayabiliyor mu?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Evet. Müşterilerinizin gönderdiği yazılı ve sesli mesajları algılayıp metne dönüştürür; ürün/hizmet bilgisi verir, 7/24 sipariş veya randevu oluşturur ve mevcut sistemlerinize aktarır.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>NFC ve QR ürünler işletmemizin logosuna özel mi hazırlanıyor?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Evet. Google yorum, Instagram ve dijital menü bağlantılarınızı tek bir akıllı üründe veya ayrı masa standlarında, tamamen markanızın logosu ve renk kimliğiyle üretiyoruz.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Yayın sonrası teknik destek ve bakım hizmeti veriyor musunuz?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Tüm yazılım, web, mobil ve otomasyon projelerimizde yayına geçiş sonrası teknik bakım, güvenlik güncellemesi, performans takibi ve yeni özellik geliştirme desteği sunuyoruz.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== CONTACT ===== -->
     <section id="iletisim" class="section section-bordered section-subtle">
       <div class="container">
@@ -921,6 +1241,20 @@
                     <option value="ecommerce">09. E-Ticaret ve Ödeme Sistemleri</option>
                     <option value="integration">10. Kurumsal Entegrasyon ve Özel Yazılım</option>
                   </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label>Hızlı Kapsam Seçimi <span style="font-weight:400; color:var(--ink-faint);">(Birden fazla seçebilirsiniz)</span></label>
+                <div class="scope-chips" id="scope-chips">
+                  <button type="button" class="scope-chip" data-scope="Web Sitesi">Web Sitesi</button>
+                  <button type="button" class="scope-chip" data-scope="Mobil Uygulama">Mobil Uygulama</button>
+                  <button type="button" class="scope-chip" data-scope="WhatsApp AI">WhatsApp AI</button>
+                  <button type="button" class="scope-chip" data-scope="ERP / Otomasyon">ERP / Otomasyon</button>
+                  <button type="button" class="scope-chip" data-scope="DershaneERP">DershaneERP</button>
+                  <button type="button" class="scope-chip" data-scope="NFC & QR">NFC &amp; QR</button>
+                  <button type="button" class="scope-chip" data-scope="E-Ticaret">E-Ticaret</button>
+                  <button type="button" class="scope-chip" data-scope="SEO & Sosyal Medya">SEO &amp; Sosyal Medya</button>
                 </div>
               </div>
 

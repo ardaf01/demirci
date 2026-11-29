@@ -1763,3 +1763,330 @@ ul, ol {
     bottom: 68px;
   }
 }
+
+/* ==========================================================================
+   STAGE 2 ELEVATIONS: READING PROGRESS, SECTOR CONFIGURATOR, FAQ, SCOPE CHIPS
+   ========================================================================== */
+
+/* Ultra-thin Solid Navy Reading Progress Hairline */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--navy);
+  z-index: 150;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Refined Product Card Tags & Tactile Hover */
+.product-card {
+  transition: border-color 0.2s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.product-card:hover {
+  border-color: var(--navy-border);
+  box-shadow: 0 14px 36px rgba(5, 21, 117, 0.06);
+  transform: translateY(-2px);
+}
+
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.product-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px 9px;
+  border-radius: 3px;
+}
+
+/* Interactive Sector Solution Configurator */
+.sector-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.sector-tab {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding: 10px 18px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.sector-tab:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.sector-tab.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.sector-stage {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.sector-panel {
+  display: none;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.sector-panel.is-active {
+  display: grid;
+}
+
+.sector-info {
+  padding: clamp(28px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sector-info h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 10px 0 12px;
+}
+
+.sector-info p {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  margin-bottom: 22px;
+}
+
+.sector-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+
+.sector-checklist li {
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sector-checklist li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--navy);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.sector-blueprint {
+  border-left: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 18px 18px;
+  padding: clamp(24px, 3.5vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.blueprint-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.blueprint-node {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.blueprint-node.is-primary {
+  border-color: var(--navy);
+  box-shadow: 4px 4px 0 var(--navy-tint);
+}
+
+.blueprint-node strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.blueprint-node span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.blueprint-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--navy);
+  background: var(--navy-tint);
+  padding: 4px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.blueprint-connector {
+  width: 1px;
+  height: 16px;
+  background: var(--navy);
+  margin-left: 24px;
+  opacity: 0.45;
+}
+
+/* Editorial FAQ Accordion */
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.faq-list {
+  border-top: 1px solid var(--ink);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-trigger {
+  width: 100%;
+  padding: 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: left;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: color 0.15s;
+}
+
+.faq-trigger:hover {
+  color: var(--navy);
+}
+
+.faq-icon {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.faq-item.is-open .faq-icon {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.faq-panel {
+  display: none;
+  padding-bottom: 22px;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+  max-width: 640px;
+}
+
+.faq-item.is-open .faq-panel {
+  display: block;
+}
+
+/* Multi-Select Project Scope Chips in Contact Form */
+.scope-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.scope-chip {
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--ink-2);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.scope-chip:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.scope-chip.is-selected {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .sector-panel.is-active {
+    grid-template-columns: 1fr;
+  }
+
+  .sector-blueprint {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .faq-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sector-checklist {
+    grid-template-columns: 1fr;
+  }
+}

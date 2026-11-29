@@ -312,15 +312,87 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const backToTopBtn = document.getElementById('back-to-top');
-  if (backToTopBtn) {
+  const readingProgress = document.getElementById('reading-progress');
+
+  if (backToTopBtn || readingProgress) {
     window.addEventListener('scroll', () => {
-      backToTopBtn.classList.toggle('is-visible', window.scrollY > 520);
+      const y = window.scrollY;
+      if (backToTopBtn) backToTopBtn.classList.toggle('is-visible', y > 520);
+      if (readingProgress) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, (y / docH) * 100) : 0;
+        readingProgress.style.width = `${pct}%`;
+      }
     }, { passive: true });
 
-    backToTopBtn.addEventListener('click', () => {
+    backToTopBtn?.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+
+  // --------------------------------------------------------------------------
+  // 5b. Sector Solution Configurator Tabs & Package Pre-fill
+  // --------------------------------------------------------------------------
+  const sectorTabs = document.querySelectorAll('.sector-tab');
+  const sectorPanels = document.querySelectorAll('.sector-panel');
+
+  sectorTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.dataset.sector;
+      sectorTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      sectorPanels.forEach((panel) => {
+        panel.classList.toggle('is-active', panel.id === targetId);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-sector-inquire]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-sector-inquire');
+      const label = btn.getAttribute('data-sector-label');
+      if (serviceSelect && key) serviceSelect.value = key;
+      if (messageTextarea && label) {
+        messageTextarea.value = `${label} hakkında kapsam ve fiyat teklifi almak istiyorum.`;
+      }
+    });
+  });
+
+  // --------------------------------------------------------------------------
+  // 5c. Editorial FAQ Accordion
+  // --------------------------------------------------------------------------
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    const icon = item.querySelector('.faq-icon');
+    trigger?.addEventListener('click', () => {
+      const isOpen = item.classList.contains('is-open');
+      faqItems.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        const otherIcon = other.querySelector('.faq-icon');
+        if (otherIcon) otherIcon.textContent = '+';
+      });
+      if (!isOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        if (icon) icon.textContent = '−';
+      }
+    });
+  });
+
+  // --------------------------------------------------------------------------
+  // 5d. Multi-Select Scope Chips
+  // --------------------------------------------------------------------------
+  const scopeChips = document.querySelectorAll('.scope-chip');
+  scopeChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chip.classList.toggle('is-selected');
+    });
+  });
 
   // --------------------------------------------------------------------------
   // 6. KVKK / Privacy Modal
@@ -381,12 +453,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (submitBtn) submitBtn.disabled = true;
 
+    const selectedScopes = Array.from(document.querySelectorAll('.scope-chip.is-selected'))
+      .map((c) => c.getAttribute('data-scope'))
+      .filter(Boolean)
+      .join(', ') || '-';
+
     const whatsappText =
       `ARFCODE Web Talebi\n` +
       `Ad Soyad: ${name}\n` +
       `Kurum: ${company}\n` +
       `Telefon: ${phone}\n` +
       `Hizmet: ${serviceLabel}\n` +
+      `Kapsam: ${selectedScopes}\n` +
       `Mesaj: ${message}`;
 
     const callMeBotUrl =
@@ -402,6 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     contactForm.reset();
+    scopeChips.forEach((c) => c.classList.remove('is-selected'));
     if (submitBtn) submitBtn.disabled = false;
   });
 
