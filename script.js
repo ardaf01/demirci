@@ -840,6 +840,359 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------------------------
+  // 5k. Live Branded NFC & QR Stand Customizer
+  // --------------------------------------------------------------------------
+  const nfcBrandInput = document.getElementById('nfc-brand-input');
+  const nfcStandTitle = document.getElementById('nfc-stand-title');
+  const nfcStandMockup = document.getElementById('nfc-stand-mockup');
+  const nfcFinishBtns = document.querySelectorAll('#nfc-finish-row .nfc-finish-btn');
+  const nfcLinkBtns = document.querySelectorAll('#nfc-link-toggles .scope-chip');
+  const nfcStandBadges = document.getElementById('nfc-stand-badges');
+  const nfcOrderBtn = document.getElementById('nfc-order-btn');
+
+  let currentNfcFinish = 'Mat Beyaz';
+
+  function updateNfcBadges() {
+    if (!nfcStandBadges) return;
+    const activeLinks = Array.from(nfcLinkBtns)
+      .filter((b) => b.classList.contains('is-selected'))
+      .map((b) => b.getAttribute('data-nfc-link'));
+    nfcStandBadges.innerHTML = (activeLinks.length ? activeLinks : ['Akıllı Bağlantı'])
+      .map((l) => `<span class="nfc-stand-badge">${l}</span>`)
+      .join('');
+  }
+
+  nfcBrandInput?.addEventListener('input', () => {
+    const val = nfcBrandInput.value.trim();
+    if (nfcStandTitle) nfcStandTitle.textContent = val || 'İşletme Adınız';
+  });
+
+  nfcFinishBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      nfcFinishBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      currentNfcFinish = btn.textContent.trim();
+      const finish = btn.dataset.finish;
+      if (nfcStandMockup) {
+        nfcStandMockup.classList.remove('finish-dark', 'finish-navy');
+        if (finish === 'dark') nfcStandMockup.classList.add('finish-dark');
+        if (finish === 'navy') nfcStandMockup.classList.add('finish-navy');
+      }
+    });
+  });
+
+  nfcLinkBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('is-selected');
+      updateNfcBadges();
+    });
+  });
+
+  nfcOrderBtn?.addEventListener('click', () => {
+    const brand = nfcBrandInput?.value.trim() || 'Belirtilmedi';
+    const links = Array.from(nfcLinkBtns)
+      .filter((b) => b.classList.contains('is-selected'))
+      .map((b) => b.getAttribute('data-nfc-link'))
+      .join(', ');
+    if (serviceSelect) serviceSelect.value = 'nfc';
+    if (messageTextarea) {
+      messageTextarea.value =
+        `Özel NFC & QR Stand Talebi:\n` +
+        `• Marka Adı: ${brand}\n` +
+        `• Yüzey: ${currentNfcFinish}\n` +
+        `• Bağlantılar: ${links || 'Çoklu akıllı bağlantı'}`;
+    }
+  });
+
+  // --------------------------------------------------------------------------
+  // 5l. Interactive ROI & Automation Efficiency Calculator
+  // --------------------------------------------------------------------------
+  const roiMessages = document.getElementById('roi-messages');
+  const roiManual = document.getElementById('roi-manual');
+  const roiTeam = document.getElementById('roi-team');
+  const roiMessagesVal = document.getElementById('roi-messages-val');
+  const roiManualVal = document.getElementById('roi-manual-val');
+  const roiTeamVal = document.getElementById('roi-team-val');
+  const roiHoursSaved = document.getElementById('roi-hours-saved');
+  const roiSummaryNote = document.getElementById('roi-summary-note');
+  const roiPctLabel = document.getElementById('roi-pct-label');
+  const roiMeterFill = document.getElementById('roi-meter-fill');
+  const roiRecs = document.getElementById('roi-recs');
+  const roiTransferBtn = document.getElementById('roi-transfer-btn');
+
+  function updateRoi() {
+    if (!roiMessages || !roiManual || !roiTeam) return;
+    const msgs = parseInt(roiMessages.value, 10);
+    const manualHrs = parseInt(roiManual.value, 10);
+    const team = parseInt(roiTeam.value, 10);
+
+    if (roiMessagesVal) roiMessagesVal.textContent = `${msgs} mesaj / gün`;
+    if (roiManualVal) roiManualVal.textContent = `${manualHrs} saat / hafta`;
+    if (roiTeamVal) roiTeamVal.textContent = `${team} kişi`;
+
+    // Realistic savings: ~1.8 min saved per automated message (26 workdays/mo) + 65% of manual admin hours
+    const msgHoursMo = (msgs * 1.8 * 26) / 60 * 0.72;
+    const adminHoursMo = manualHrs * 4.2 * 0.65;
+    const teamFactor = 1 + Math.min(0.45, (team - 1) * 0.04);
+    const totalHours = Math.round((msgHoursMo + adminHoursMo) * teamFactor);
+    const workDays = (totalHours / 8).toFixed(1);
+    const pct = Math.min(88, Math.max(54, Math.round(58 + (msgs / 300) * 18 + (manualHrs / 40) * 14)));
+
+    if (roiHoursSaved) roiHoursSaved.textContent = `${totalHours} Saat / Ay`;
+    if (roiSummaryNote) {
+      roiSummaryNote.innerHTML = `Yaklaşık <strong>${workDays} tam iş günü</strong> manuel iş yükü otomasyona devredilebilir.`;
+    }
+    if (roiPctLabel) roiPctLabel.textContent = `%${pct}`;
+    if (roiMeterFill) roiMeterFill.style.width = `${pct}%`;
+
+    const recs = [];
+    if (msgs >= 50) recs.push('WhatsApp AI 7/24 Sipariş & Randevu Asistanı');
+    else recs.push('Web Sitesi Yapay Zekâ Karşılama Asistanı');
+
+    if (manualHrs >= 10) recs.push('Özel İşletme ERP/CRM & Otomatik Raporlama');
+    else recs.push('Online Randevu & Müşteri Takip Paneli');
+
+    if (team >= 4) recs.push('Şube & Personel Yönetim Uygulaması + API Entegrasyonu');
+    else recs.push('Google İşletme Profili SEO & Akıllı NFC/QR Ürünleri');
+
+    if (roiRecs) {
+      roiRecs.innerHTML = recs.map((r) => `<li>${r}</li>`).join('');
+    }
+  }
+
+  [roiMessages, roiManual, roiTeam].forEach((el) => {
+    el?.addEventListener('input', updateRoi);
+  });
+
+  roiTransferBtn?.addEventListener('click', () => {
+    if (!roiMessages || !roiManual || !roiTeam) return;
+    if (serviceSelect) serviceSelect.value = 'automation';
+    if (messageTextarea) {
+      messageTextarea.value =
+        `Verimlilik & Otomasyon Hesaplayıcı Özeti:\n` +
+        `• Günlük Mesaj: ${roiMessages.value}\n` +
+        `• Haftalık Manuel İş: ${roiManual.value} saat\n` +
+        `• Ekip: ${roiTeam.value} kişi\n` +
+        `• Hedeflenen Kazanım: ${roiHoursSaved?.textContent || ''}`;
+    }
+  });
+
+  if (roiMessages) updateRoi();
+
+  // --------------------------------------------------------------------------
+  // 5m. Executive White AI Assistant Drawer
+  // --------------------------------------------------------------------------
+  const aiTriggerBtn = document.getElementById('ai-trigger-btn');
+  const aiDrawer = document.getElementById('ai-drawer');
+  const aiCloseBtn = document.getElementById('ai-close-btn');
+  const aiMessages = document.getElementById('ai-messages');
+  const aiComposer = document.getElementById('ai-composer');
+  const aiInput = document.getElementById('ai-input');
+  const aiQuickChips = document.querySelectorAll('.ai-quick-chip');
+
+  let aiLeadStage = 'idle'; // idle | name | phone | detail
+  const aiLead = { name: '', phone: '', detail: '' };
+
+  function addAiMessage(role, html, actions = []) {
+    if (!aiMessages) return;
+    const bubble = document.createElement('div');
+    bubble.className = `ai-bubble ${role}`;
+    bubble.innerHTML = html;
+
+    if (actions.length) {
+      const actionWrap = document.createElement('div');
+      actionWrap.className = 'ai-bubble-actions';
+      actions.forEach((act) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ai-inline-action';
+        btn.textContent = act.label;
+        btn.addEventListener('click', () => {
+          if (act.external) {
+            window.open(act.href, '_blank', 'noopener,noreferrer');
+            return;
+          }
+          if (act.startLead) {
+            handleAiQuery('Hızlı teklif oluştur');
+            return;
+          }
+          setAiOpen(false);
+          if (act.selectKey && serviceSelect) serviceSelect.value = act.selectKey;
+          if (act.href) {
+            document.querySelector(act.href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+        actionWrap.appendChild(btn);
+      });
+      bubble.appendChild(actionWrap);
+    }
+
+    aiMessages.appendChild(bubble);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+  }
+
+  function setAiOpen(open) {
+    if (!aiDrawer) return;
+    aiDrawer.classList.toggle('is-open', open);
+    if (open && aiMessages && aiMessages.children.length === 0) {
+      addAiMessage(
+        'bot',
+        'Merhaba, ben <strong>ARFCODE AI Danışman</strong>. 10 hizmet kategorimiz, DershaneERP, WhatsApp AI veya NFC/QR ürünlerimiz hakkında soru sorabilir ya da doğrudan hızlı teklif kaydı oluşturabilirsiniz.',
+        [
+          { label: 'Mimari Planlayıcı →', href: '#planlayici' },
+          { label: 'Hızlı Teklif Al', startLead: true }
+        ]
+      );
+    }
+    if (open) setTimeout(() => aiInput?.focus(), 120);
+  }
+
+  aiTriggerBtn?.addEventListener('click', () => {
+    setAiOpen(!aiDrawer?.classList.contains('is-open'));
+  });
+  aiCloseBtn?.addEventListener('click', () => setAiOpen(false));
+
+  const aiKnowledge = [
+    {
+      keys: ['teklif', 'fiyat', 'ucret', 'maliyet', 'hizli teklif', 'basla', 'iletisim'],
+      lead: true,
+      reply: 'Memnuniyetle size özel teklif kaydı oluşturalım. İlk olarak <strong>Adınız Soyadınız ve İşletme Adınızı</strong> paylaşır mısınız?'
+    },
+    {
+      keys: ['dershane', 'okul', 'egitim', 'veli', 'ogrenci', 'taksit', 'mufredat'],
+      reply: '<strong>DershaneERP</strong>; öğrenci kayıt, taksit ve ödeme takibi, öğretmen ve özel ders programlama, müfredat/kazanım analizi ile veli-öğretmen portalını tek çatı altında sunar.',
+      actions: [
+        { label: 'DershaneERP Detayı', href: '#hizmet-05' },
+        { label: 'Demo İste', href: '#iletisim', selectKey: 'edtech' }
+      ]
+    },
+    {
+      keys: ['whatsapp', 'yapay zeka', 'asistan', 'sesli', 'bot', 'ai'],
+      reply: '<strong>WhatsApp AI &amp; Yapay Zekâ Çözümlerimiz</strong>; yazılı ve sesli mesajları anlayıp 7/24 sipariş, randevu ve soru-cevap akışlarını yönetir, mevcut ERP/CRM sistemlerinize otomatik aktarır.',
+      actions: [
+        { label: 'Canlı Simülasyonu Dene', href: '#urunler' },
+        { label: 'Teklif Al', href: '#iletisim', selectKey: 'ai' }
+      ]
+    },
+    {
+      keys: ['nfc', 'qr', 'menu', 'stand', 'yorum', 'restoran', 'kafe'],
+      reply: '<strong>Akıllı NFC &amp; QR Ürünlerimiz</strong>; Google yorum, Instagram ve dijital menü bağlantılarını logonuzla özel üretilen masa standlarına taşır. Sayfadaki tasarımcıda kendi markanızla anında önizleyebilirsiniz.',
+      actions: [
+        { label: 'Stand Tasarımcısına Git', href: '#urunler' },
+        { label: 'Canlı QR Menü Demosu ↗', href: 'menu-demo.html', external: true }
+      ]
+    },
+    {
+      keys: ['paket', 'sektor', 'oner', 'hangisi'],
+      reply: 'Sektörünüze göre (Eğitim, Restoran/Kafe, E-Ticaret, Otel/Klinik veya Kurumsal) bütünleşik çözüm paketlerimiz ve canlı süre/kapsam hesaplayıcımız hazır.',
+      actions: [
+        { label: 'Sektörel Paketler', href: '#sektorler' },
+        { label: 'Mimari Planlayıcı', href: '#planlayici' }
+      ]
+    },
+    {
+      keys: ['web', 'site', 'mobil', 'ios', 'android', 'uygulama'],
+      reply: 'Kurumsal web siteleri, yönetim panelli özel web platformları ve iOS/Android mobil uygulamaları işletmenizin akışına özel olarak sıfırdan geliştiriyoruz.',
+      actions: [
+        { label: 'Web & Mobil Kataloğu', href: '#hizmet-01' },
+        { label: 'Teklif Al', href: '#iletisim', selectKey: 'web' }
+      ]
+    },
+    {
+      keys: ['eticaret', 'e-ticaret', 'pos', 'odeme', 'efatura', 'e-fatura', 'entegrasyon', 'api', 'erp', 'crm', 'stok'],
+      reply: 'E-ticaret altyapısı, Sanal POS, e-fatura/e-imza, ERP/CRM, stok takip ve üçüncü taraf API entegrasyonlarını tek merkezden yönetilebilir şekilde kuruyoruz.',
+      actions: [
+        { label: 'Otomasyon & Entegrasyon', href: '#hizmet-04' },
+        { label: 'Teklif Al', href: '#iletisim', selectKey: 'integration' }
+      ]
+    },
+    {
+      keys: ['seo', 'google', 'harita', 'sosyal', 'instagram', 'reels', 'pazarlama', 'reklam'],
+      reply: 'Google İşletme Profili, teknik/yerel SEO, Instagram yönetimi, Reels ve yapay zekâ destekli reklam içerikleriyle dijital görünürlüğünüzü büyütüyoruz.',
+      actions: [
+        { label: 'Pazarlama & SEO', href: '#hizmet-06' },
+        { label: 'Teklif Al', href: '#iletisim', selectKey: 'seo' }
+      ]
+    }
+  ];
+
+  function handleAiQuery(rawText) {
+    const text = rawText.trim();
+    if (!text) return;
+    addAiMessage('user', text.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+
+    setTimeout(() => {
+      // Multi-step lead capture flow
+      if (aiLeadStage === 'name') {
+        aiLead.name = text;
+        aiLeadStage = 'phone';
+        addAiMessage('bot', `Teşekkürler <strong>${text.replace(/</g, '&lt;')}</strong>. Size ulaşabileceğimiz <strong>Telefon / WhatsApp numaranızı</strong> yazar mısınız?`);
+        return;
+      }
+
+      if (aiLeadStage === 'phone') {
+        aiLead.phone = text;
+        aiLeadStage = 'detail';
+        addAiMessage('bot', 'Son adım: Kısaca ihtiyacınız olan yazılım, yapay zekâ veya dijital çözümden bahseder misiniz?');
+        return;
+      }
+
+      if (aiLeadStage === 'detail') {
+        aiLead.detail = text;
+        aiLeadStage = 'idle';
+
+        const payload =
+          `ARFCODE AI Danışman Talebi\n` +
+          `İsim/Kurum: ${aiLead.name}\n` +
+          `Telefon: ${aiLead.phone}\n` +
+          `İhtiyaç: ${aiLead.detail}`;
+        const url = `https://api.callmebot.com/whatsapp.php?phone=905384478018&text=${encodeURIComponent(payload)}&apikey=7924408`;
+        fetch(url, { mode: 'no-cors' }).catch(() => {});
+
+        addAiMessage(
+          'bot',
+          '<strong>Talebiniz ekibimize iletildi.</strong> Yazılım mimarlarımız en kısa sürede sizinle iletişime geçecektir.',
+          [{ label: 'WhatsApp\'tan Doğrudan Yaz ↗', href: 'https://wa.me/905384478018', external: true }]
+        );
+        return;
+      }
+
+      const clean = normalizeText(text);
+      const match = aiKnowledge.find((item) => item.keys.some((k) => clean.includes(normalizeText(k))));
+
+      if (match) {
+        if (match.lead) aiLeadStage = 'name';
+        addAiMessage('bot', match.reply, match.actions || []);
+      } else {
+        addAiMessage(
+          'bot',
+          'Bu konuda işletmenize özel bir mimari ve çözüm planı çıkarabiliriz. İsterseniz doğrudan hızlı teklif kaydı oluşturalım veya Mimari Planlayıcıda kapsamınızı birlikte seçelim.',
+          [
+            { label: 'Hızlı Teklif Oluştur', startLead: true },
+            { label: 'Mimari Planlayıcı →', href: '#planlayici' }
+          ]
+        );
+      }
+    }, 320);
+  }
+
+  aiComposer?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!aiInput) return;
+    const val = aiInput.value.trim();
+    if (!val) return;
+    aiInput.value = '';
+    handleAiQuery(val);
+  });
+
+  aiQuickChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const q = chip.getAttribute('data-ai-q');
+      if (q) handleAiQuery(q);
+    });
+  });
+
+  // --------------------------------------------------------------------------
   // 6. KVKK / Privacy Modal
   // --------------------------------------------------------------------------
   const kvkkModal = document.getElementById('kvkk-modal');

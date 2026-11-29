@@ -1045,6 +1045,61 @@
             </div>
           </div>
         </div>
+
+        <!-- Live Branded NFC & QR Stand Customizer -->
+        <div class="nfc-studio" data-reveal>
+          <div class="nfc-controls">
+            <div>
+              <div class="mono-label" style="margin-bottom:10px;">Canlı Ürün Tasarımcısı — Akıllı NFC &amp; QR</div>
+              <h4>Kendi işletme adınızla NFC masa standınızı görün.</h4>
+              <p>İşletme adınızı yazın, yüzey rengini ve bağlantıları seçin; masanızda nasıl duracağını anında önizleyin.</p>
+            </div>
+
+            <div class="form-field" style="margin-bottom:0;">
+              <label for="nfc-brand-input">İşletme / Marka Adı</label>
+              <input type="text" id="nfc-brand-input" value="ARFCODE Studio" maxlength="32" placeholder="İşletme adınızı yazın...">
+            </div>
+
+            <div>
+              <div class="service-sublabel" style="margin-bottom:8px;">Stand Yüzeyi</div>
+              <div class="nfc-finish-row" id="nfc-finish-row">
+                <button type="button" class="nfc-finish-btn is-active" data-finish="light">Mat Beyaz</button>
+                <button type="button" class="nfc-finish-btn" data-finish="navy">ARFCODE Lacivert</button>
+                <button type="button" class="nfc-finish-btn" data-finish="dark">Mat Antrasit</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="service-sublabel" style="margin-bottom:8px;">Akıllı Bağlantılar</div>
+              <div class="nfc-toggle-row" id="nfc-link-toggles">
+                <button type="button" class="scope-chip is-selected" data-nfc-link="Google Yorum">Google Yorum</button>
+                <button type="button" class="scope-chip is-selected" data-nfc-link="Dijital Menü">Dijital Menü</button>
+                <button type="button" class="scope-chip is-selected" data-nfc-link="Instagram">Instagram</button>
+                <button type="button" class="scope-chip" data-nfc-link="WhatsApp">WhatsApp</button>
+              </div>
+            </div>
+
+            <div>
+              <a href="#iletisim" class="btn btn-primary btn-sm" id="nfc-order-btn">Bu Tasarımı İşletmem İçin İste →</a>
+            </div>
+          </div>
+
+          <div class="nfc-preview-stage">
+            <div class="nfc-stand-mockup" id="nfc-stand-mockup">
+              <div class="nfc-stand-wave">NFC · QR · TEMASSIZ</div>
+              <div class="nfc-stand-title" id="nfc-stand-title">ARFCODE Studio</div>
+              <div class="nfc-stand-qr-box">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://arfcode.dev/menu-demo.html" alt="Özel QR Önizleme" loading="lazy">
+              </div>
+              <div class="nfc-stand-badges" id="nfc-stand-badges">
+                <span class="nfc-stand-badge">Google Yorum</span>
+                <span class="nfc-stand-badge">Dijital Menü</span>
+                <span class="nfc-stand-badge">Instagram</span>
+              </div>
+              <div class="nfc-stand-foot">Dokundur veya Kamerayı Okut</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1200,6 +1255,78 @@
                 <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </a>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ROI & AUTOMATION EFFICIENCY CALCULATOR ===== -->
+    <section id="verimlilik" class="section section-bordered section-subtle">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="mono-label">Verimlilik &amp; Otomasyon Etkisi</div>
+            <h2>Yazılım ve yapay zekâ işletmenize ayda kaç saat kazandırır?</h2>
+          </div>
+          <p>
+            Günlük mesaj trafiğinizi ve manuel operasyon sürenizi ayarlayın; otomasyon sonrası tahmini zaman kazanımını ve önerilen kurguyu görün.
+          </p>
+        </div>
+
+        <div class="roi-grid" data-reveal>
+          <div class="roi-inputs">
+            <div class="roi-slider-group">
+              <div class="roi-slider-head">
+                <label for="roi-messages">Günlük müşteri mesajı / telefon talebi</label>
+                <span class="roi-slider-val" id="roi-messages-val">60 mesaj / gün</span>
+              </div>
+              <input type="range" id="roi-messages" class="roi-range" min="10" max="300" step="10" value="60">
+            </div>
+
+            <div class="roi-slider-group">
+              <div class="roi-slider-head">
+                <label for="roi-manual">Haftalık manuel kayıt, tablo ve raporlama süresi</label>
+                <span class="roi-slider-val" id="roi-manual-val">12 saat / hafta</span>
+              </div>
+              <input type="range" id="roi-manual" class="roi-range" min="2" max="40" step="2" value="12">
+            </div>
+
+            <div class="roi-slider-group">
+              <div class="roi-slider-head">
+                <label for="roi-team">Operasyonla ilgilenen ekip / şube sayısı</label>
+                <span class="roi-slider-val" id="roi-team-val">3 kişi</span>
+              </div>
+              <input type="range" id="roi-team" class="roi-range" min="1" max="20" step="1" value="3">
+            </div>
+          </div>
+
+          <div class="roi-output">
+            <div>
+              <div class="service-sublabel">Tahmini Aylık Zaman Kazanımı</div>
+              <div class="roi-big-num" id="roi-hours-saved">74 Saat / Ay</div>
+              <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:8px;" id="roi-summary-note">
+                Yaklaşık <strong>9.3 tam iş günü</strong> manuel iş yükü otomasyona devredilebilir.
+              </p>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-muted);">
+                <span>OTOMASYON POTANSİYELİ</span>
+                <strong id="roi-pct-label" style="color:var(--navy);">%72</strong>
+              </div>
+              <div class="roi-meter-track">
+                <div class="roi-meter-fill" id="roi-meter-fill"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="service-sublabel" style="margin-bottom:8px;">Önerilen ARFCODE Kurgusu</div>
+              <ul class="roi-recs" id="roi-recs"></ul>
+            </div>
+
+            <a href="#iletisim" class="btn btn-primary btn-sm" id="roi-transfer-btn" style="align-self:flex-start;">
+              Bu Verimlilik Planıyla Görüşme Ayarla →
+            </a>
           </div>
         </div>
       </div>
@@ -1615,6 +1742,46 @@
       <polyline points="5 12 12 5 19 12"></polyline>
     </svg>
   </button>
+
+  <!-- Executive White AI Assistant Trigger & Slide-Over Panel -->
+  <button type="button" class="ai-trigger-btn" id="ai-trigger-btn" aria-label="ARFCODE Yapay Zekâ Danışmanını Aç">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3l-3 4-3-4H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"></path>
+      <circle cx="9.5" cy="12.5" r="1"></circle>
+      <circle cx="14.5" cy="12.5" r="1"></circle>
+    </svg>
+    <span>AI Danışman</span>
+  </button>
+
+  <aside class="ai-drawer" id="ai-drawer" aria-label="ARFCODE Yapay Zekâ Danışmanı">
+    <div class="ai-drawer-head">
+      <div class="ai-drawer-title">
+        <strong>ARFCODE AI Danışman</strong>
+        <span>7/24 Çözüm &amp; Teklif Asistanı</span>
+      </div>
+      <button type="button" class="drawer-close" id="ai-close-btn" aria-label="Asistanı Kapat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="ai-messages" id="ai-messages" aria-live="polite"></div>
+
+    <div class="ai-quick-bar" id="ai-quick-bar">
+      <button type="button" class="ai-quick-chip" data-ai-q="İşletmem için paket öner">Paket öner</button>
+      <button type="button" class="ai-quick-chip" data-ai-q="DershaneERP özellikleri">DershaneERP</button>
+      <button type="button" class="ai-quick-chip" data-ai-q="WhatsApp AI nasıl çalışır?">WhatsApp AI</button>
+      <button type="button" class="ai-quick-chip" data-ai-q="NFC ve QR ürünleri">NFC &amp; QR</button>
+      <button type="button" class="ai-quick-chip" data-ai-q="Hızlı teklif oluştur">Hızlı teklif al</button>
+    </div>
+
+    <form class="ai-composer" id="ai-composer">
+      <input type="text" id="ai-input" placeholder="Bir hizmet, entegrasyon veya teklif sorun..." autocomplete="off">
+      <button type="submit" class="btn btn-primary btn-sm">Gönder</button>
+    </form>
+  </aside>
 
   <!-- Single Quiet WhatsApp Quick Link -->
   <a href="https://wa.me/905384478018" target="_blank" rel="noopener noreferrer" class="wa-quick-link" aria-label="WhatsApp ile iletişime geçin">
