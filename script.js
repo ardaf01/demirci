@@ -502,6 +502,344 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --------------------------------------------------------------------------
+  // 5g. Live Custom Message Input inside WhatsApp AI Demo
+  // --------------------------------------------------------------------------
+  const demoInputForm = document.getElementById('demo-input-form');
+  const demoCustomInput = document.getElementById('demo-custom-input');
+
+  demoInputForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = demoCustomInput?.value.trim();
+    if (!raw || !demoThread || !demoRecordRows) return;
+
+    const clean = normalizeText(raw);
+    let reply = 'Mesajınız alındı. Talebinizi analiz edip ilgili birime aktardım; müşteri temsilcimiz veya sistemimiz birkaç saniye içinde detayları paylaşacaktır.';
+    let title = 'OTOMATİK TALEP KAYDI';
+    let status = 'CRM\'E AKTARILDI';
+    let rows = [
+      ['KANAL', 'WhatsApp AI Canlı Test'],
+      ['NİYET ANALİZİ', 'Bilgi / Teklif Talebi'],
+      ['YANIT SÜRESİ', '0.8 sn'],
+      ['DURUM', 'Müşteri kartı oluşturuldu']
+    ];
+
+    if (clean.includes('randevu') || clean.includes('rezervasyon') || clean.includes('saat') || clean.includes('yarin')) {
+      reply = `Talebinizi anladım ("${raw}"). Takvimdeki müsaitlik kontrol edildi; randevu ön kaydınız oluşturuldu ve otomatik hatırlatma zamanlandı.`;
+      title = 'RANDEVU KAYDI #2048';
+      status = 'TAKVİME İŞLENDİ';
+      rows = [
+        ['NİYET', 'Randevu / Rezervasyon'],
+        ['MESAJ', raw.slice(0, 34)],
+        ['ÇAKIŞMA', 'Kontrol edildi · Müsait'],
+        ['BİLDİRİM', 'WhatsApp & SMS aktif']
+      ];
+    } else if (clean.includes('siparis') || clean.includes('kahve') || clean.includes('yemek') || clean.includes('menu') || clean.includes('adet') || clean.includes('gonder')) {
+      reply = `Siparişiniz alındı ("${raw}"). Ürünler stoktan kontrol edildi ve hazırlık ekranına iletildi. Onay mesajınız paylaşıldı.`;
+      title = 'SİPARİŞ KAYDI #4892';
+      status = 'STOKTAN DÜŞÜLDÜ';
+      rows = [
+        ['NİYET', 'Otonom Sipariş'],
+        ['İÇERİK', raw.slice(0, 34)],
+        ['STOK / POS', 'Anlık senkronize'],
+        ['TESLİMAT', 'Hazırlık sırasına alındı']
+      ];
+    } else if (clean.includes('dershane') || clean.includes('okul') || clean.includes('ogrenci') || clean.includes('sinif') || clean.includes('taksit')) {
+      reply = 'DershaneERP kayıt ve program bilgisi talebiniz alındı. Veli ön kayıt kartınız oluşturuldu; eğitim danışmanımız için görüşme saati önerildi.';
+      title = 'DERSHANEERP · ÖN KAYIT';
+      status = 'ADAY LİSTESİNDE';
+      rows = [
+        ['MODÜL', 'DershaneERP Veli Akışı'],
+        ['TALEP', raw.slice(0, 34)],
+        ['PORTAL', 'Veli & Öğretmen hazır'],
+        ['SONRAKİ ADIM', 'Demo / Görüşme planlandı']
+      ];
+    } else if (clean.includes('nfc') || clean.includes('qr') || clean.includes('yorum') || clean.includes('instagram')) {
+      reply = 'Logonuza özel Akıllı NFC & QR masa standı ve dijital menü talebiniz kaydedildi. Tasarım önizlemesi hazırlanmak üzere ekibe iletildi.';
+      title = 'NFC & QR ÜRETİM TALEBİ';
+      status = 'TASARIM SIRASINDA';
+      rows = [
+        ['ÜRÜN', 'Logolu NFC & QR Stand'],
+        ['BAĞLANTI', 'Google Yorum · Menü · IG'],
+        ['TESLİMAT', 'Özel baskı & kurulum'],
+        ['DEMO', 'menu-demo.html aktif']
+      ];
+    }
+
+    demoButtons.forEach((b) => b.classList.remove('is-active'));
+    demoThread.innerHTML = `
+      <div class="demo-msg demo-msg-user">
+        <span class="demo-msg-meta">Siz · Canlı Test</span>
+        ${raw.replace(/</g, '&lt;').replace(/>/g, '&gt;')}
+      </div>
+      <div class="demo-msg demo-msg-ai">
+        <span class="demo-msg-meta">ARFCODE WhatsApp AI · 0.8 sn</span>
+        ${reply}
+      </div>
+    `;
+    if (demoRecordTitle) demoRecordTitle.textContent = title;
+    if (demoRecordStatus) demoRecordStatus.textContent = status;
+    demoRecordRows.innerHTML = rows
+      .map(([k, v]) => `<div class="demo-record-row"><span>${k}</span><strong>${v}</strong></div>`)
+      .join('');
+
+    demoCustomInput.value = '';
+  });
+
+  // --------------------------------------------------------------------------
+  // 5h. Interactive Project Scope & Timeline Estimator
+  // --------------------------------------------------------------------------
+  const scaleBtns = document.querySelectorAll('#est-scale-grid .est-scale-btn');
+  const modBtns = document.querySelectorAll('#est-modules-grid .est-module-btn, #est-integrations-grid .est-module-btn');
+  const estScaleBadge = document.getElementById('est-scale-badge');
+  const estDuration = document.getElementById('est-duration');
+  const estCount = document.getElementById('est-count');
+  const estStackList = document.getElementById('est-stack-list');
+  const estDeliverables = document.getElementById('est-deliverables');
+  const estTransferBtn = document.getElementById('est-transfer-btn');
+
+  let estMult = 1;
+  let estScaleLabel = 'Tek Şube / KOBİ';
+
+  function updateEstimator() {
+    if (!estDuration || !estStackList || !estDeliverables) return;
+    const selected = Array.from(modBtns).filter((b) => b.classList.contains('is-selected'));
+
+    if (selected.length === 0) {
+      estDuration.textContent = '1 – 2 Hafta';
+      if (estCount) estCount.textContent = '0 Modül';
+      estStackList.innerHTML = '<span class="est-stack-pill">Keşif &amp; Mimari Analiz</span>';
+      estDeliverables.innerHTML = '<li>En az bir modül seçerek tahmini teslim planını oluşturun.</li>';
+      return;
+    }
+
+    // Parallel engineering efficiency: additional modules overlap slightly
+    const rawWeeks = selected.reduce((sum, b) => sum + parseFloat(b.dataset.weeks || '1'), 0);
+    const effective = Math.max(1, rawWeeks * (selected.length > 2 ? 0.78 : 0.92) * estMult);
+    const minW = Math.max(1, Math.floor(effective));
+    const maxW = Math.max(minW + 1, Math.ceil(effective * 1.25));
+
+    estDuration.textContent = `${minW} – ${maxW} Hafta`;
+    if (estCount) estCount.textContent = `${selected.length} Modül`;
+    if (estScaleBadge) estScaleBadge.textContent = estScaleLabel.split('/')[0].trim().toUpperCase();
+
+    const stackSet = new Set(['Bulut Altyapı', 'KVKK & Güvenlik']);
+    selected.forEach((b) => {
+      (b.dataset.stack || '').split(',').forEach((s) => {
+        if (s.trim()) stackSet.add(s.trim());
+      });
+    });
+
+    estStackList.innerHTML = Array.from(stackSet)
+      .map((s) => `<span class="est-stack-pill">${s}</span>`)
+      .join('');
+
+    estDeliverables.innerHTML = selected
+      .map((b) => `<li>${b.dataset.mod}</li>`)
+      .join('');
+  }
+
+  scaleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      scaleBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      estMult = parseFloat(btn.dataset.mult || '1');
+      estScaleLabel = btn.querySelector('strong')?.textContent.trim() || 'KOBİ';
+      updateEstimator();
+    });
+  });
+
+  modBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('is-selected');
+      updateEstimator();
+    });
+  });
+
+  estTransferBtn?.addEventListener('click', () => {
+    const selected = Array.from(modBtns)
+      .filter((b) => b.classList.contains('is-selected'))
+      .map((b) => b.dataset.mod);
+    if (messageTextarea) {
+      messageTextarea.value =
+        `Mimari Planlayıcı Özeti:\n` +
+        `• Ölçek: ${estScaleLabel}\n` +
+        `• Tahmini Süre: ${estDuration?.textContent || ''}\n` +
+        `• Seçili Modüller: ${selected.length ? selected.join(', ') : 'Özel kapsam'}`;
+    }
+  });
+
+  if (estDuration) updateEstimator();
+
+  // --------------------------------------------------------------------------
+  // 5i. Command Palette (⌘K / Ctrl+K)
+  // --------------------------------------------------------------------------
+  const cmdOpenBtn = document.getElementById('cmd-open');
+  const cmdBackdrop = document.getElementById('cmd-backdrop');
+  const cmdInput = document.getElementById('cmd-input');
+  const cmdResults = document.getElementById('cmd-results');
+
+  const cmdEntries = [];
+  if (cmdBackdrop && cmdResults) {
+    // Sections & Quick Actions
+    cmdEntries.push(
+      { group: 'Hızlı Erişim', label: 'İnteraktif Mimari Planlayıcı', sub: 'Süre & Kapsam', href: '#planlayici' },
+      { group: 'Hızlı Erişim', label: 'Sektörel Çözüm Paketleri', sub: '5 Sektör', href: '#sektorler' },
+      { group: 'Hızlı Erişim', label: 'Canlı WhatsApp AI Simülasyonu', sub: 'İnteraktif Demo', href: '#urunler' },
+      { group: 'Hızlı Erişim', label: 'Canlı QR Menü Demosunu Aç', sub: 'menu-demo.html', href: 'menu-demo.html', external: true },
+      { group: 'Hızlı Erişim', label: 'Teklif Al / İletişime Geç', sub: 'Form & WhatsApp', href: '#iletisim' }
+    );
+
+    // 10 Categories & individual items
+    serviceBlocks.forEach((block) => {
+      const num = block.querySelector('.service-num')?.textContent.trim() || '';
+      const title = block.querySelector('.service-title')?.textContent.trim() || '';
+      const key = block.getAttribute('data-service-key') || '';
+      if (title) {
+        cmdEntries.push({ group: 'Kategoriler', label: `${num} · ${title}`, sub: 'Kategori', href: `#${block.id}` });
+      }
+      block.querySelectorAll('.service-items-grid li').forEach((li) => {
+        const text = li.textContent.trim();
+        cmdEntries.push({
+          group: 'Hizmetler',
+          label: text,
+          sub: title,
+          href: '#iletisim',
+          selectKey: key,
+          prefill: `"${text}" hizmeti hakkında bilgi ve teklif almak istiyorum.`
+        });
+      });
+    });
+  }
+
+  let cmdHighlightIdx = 0;
+
+  function renderCmdResults(queryRaw = '') {
+    if (!cmdResults) return;
+    const q = normalizeText(queryRaw);
+    const filtered = q
+      ? cmdEntries.filter((e) => normalizeText(e.label).includes(q) || normalizeText(e.sub).includes(q)).slice(0, 14)
+      : cmdEntries.slice(0, 10);
+
+    if (filtered.length === 0) {
+      cmdResults.innerHTML = '<div class="cmd-group-label">Eşleşen sonuç bulunamadı — Özel yazılım talebi için İletişim bölümünü kullanabilirsiniz.</div>';
+      return;
+    }
+
+    cmdHighlightIdx = 0;
+    let currentGroup = '';
+    cmdResults.innerHTML = filtered
+      .map((item, idx) => {
+        let html = '';
+        if (item.group !== currentGroup) {
+          currentGroup = item.group;
+          html += `<div class="cmd-group-label">${currentGroup}</div>`;
+        }
+        html += `
+          <button type="button" class="cmd-item ${idx === 0 ? 'is-highlighted' : ''}" data-cmd-idx="${idx}">
+            <span>${item.label}</span>
+            <span class="cmd-item-sub">${item.sub}</span>
+          </button>
+        `;
+        return html;
+      })
+      .join('');
+
+    cmdResults.querySelectorAll('.cmd-item').forEach((btn, idx) => {
+      btn.addEventListener('click', () => executeCmdItem(filtered[idx]));
+      btn.addEventListener('mouseenter', () => {
+        cmdHighlightIdx = idx;
+        cmdResults.querySelectorAll('.cmd-item').forEach((el, i) => el.classList.toggle('is-highlighted', i === idx));
+      });
+    });
+
+    cmdResults._currentItems = filtered;
+  }
+
+  function executeCmdItem(item) {
+    if (!item) return;
+    setCmdOpen(false);
+    if (item.external) {
+      window.open(item.href, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (item.selectKey && serviceSelect) serviceSelect.value = item.selectKey;
+    if (item.prefill && messageTextarea) messageTextarea.value = item.prefill;
+    if (item.href.startsWith('#hizmet-')) {
+      currentFilter = 'all';
+      if (searchInput) searchInput.value = '';
+      updateCatalogView(false);
+    }
+    const target = document.querySelector(item.href);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function setCmdOpen(open) {
+    if (!cmdBackdrop) return;
+    cmdBackdrop.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      if (cmdInput) cmdInput.value = '';
+      renderCmdResults('');
+      setTimeout(() => cmdInput?.focus(), 20);
+    }
+  }
+
+  cmdOpenBtn?.addEventListener('click', () => setCmdOpen(true));
+  cmdBackdrop?.addEventListener('click', (e) => {
+    if (e.target === cmdBackdrop) setCmdOpen(false);
+  });
+  cmdInput?.addEventListener('input', (e) => renderCmdResults(e.target.value));
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      setCmdOpen(!cmdBackdrop?.classList.contains('is-open'));
+      return;
+    }
+    if (!cmdBackdrop?.classList.contains('is-open')) return;
+    const items = cmdResults?._currentItems || [];
+    const btns = cmdResults?.querySelectorAll('.cmd-item') || [];
+    if (e.key === 'ArrowDown' && items.length) {
+      e.preventDefault();
+      cmdHighlightIdx = (cmdHighlightIdx + 1) % items.length;
+      btns.forEach((b, i) => b.classList.toggle('is-highlighted', i === cmdHighlightIdx));
+      btns[cmdHighlightIdx]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'ArrowUp' && items.length) {
+      e.preventDefault();
+      cmdHighlightIdx = (cmdHighlightIdx - 1 + items.length) % items.length;
+      btns.forEach((b, i) => b.classList.toggle('is-highlighted', i === cmdHighlightIdx));
+      btns[cmdHighlightIdx]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter' && items[cmdHighlightIdx]) {
+      e.preventDefault();
+      executeCmdItem(items[cmdHighlightIdx]);
+    } else if (e.key === 'Escape') {
+      setCmdOpen(false);
+    }
+  });
+
+  // --------------------------------------------------------------------------
+  // 5j. Active Header Navigation Scroll-Spy
+  // --------------------------------------------------------------------------
+  const headerLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  if ('IntersectionObserver' in window && headerLinks.length) {
+    const sections = headerLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            headerLinks.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === id));
+          }
+        });
+      },
+      { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
+    );
+    sections.forEach((s) => navObserver.observe(s));
+  }
+
+  // --------------------------------------------------------------------------
   // 6. KVKK / Privacy Modal
   // --------------------------------------------------------------------------
   const kvkkModal = document.getElementById('kvkk-modal');

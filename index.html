@@ -84,15 +84,20 @@
       </a>
 
       <nav class="nav-links" aria-label="Ana Menü">
-        <a href="#hizmetler">Hizmet Kataloğu</a>
+        <a href="#hizmetler">Hizmetler</a>
         <a href="#sektorler">Sektörler</a>
-        <a href="#urunler">Özel Ürünler</a>
-        <a href="#surec">Süreç</a>
+        <a href="#urunler">Ürünler</a>
+        <a href="#planlayici">Planlayıcı</a>
         <a href="#sss">SSS</a>
         <a href="#iletisim">İletişim</a>
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="cmd-trigger" id="cmd-open" aria-label="Hızlı Arama (Komut Paleti)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span class="cmd-text">Hızlı Ara</span>
+          <span class="cmd-kbd">⌘K</span>
+        </button>
         <div class="lang-toggle" aria-label="Dil Seçimi">
           <span class="active">TR</span>
           <span>/</span>
@@ -206,6 +211,12 @@
             <div class="showcase-caption" id="showcase-caption">
               <span><strong>DershaneERP</strong> — Öğrenci, veli, ödeme ve ders programı tek panelde.</span>
               <a href="#urunler" class="service-action-link">Detay</a>
+            </div>
+
+            <div class="showcase-specs">
+              <div class="showcase-spec"><strong>Bulut</strong> Mimari</div>
+              <div class="showcase-spec"><strong>KVKK</strong> Uyumlu</div>
+              <div class="showcase-spec"><strong>7/24</strong> Canlı Destek</div>
             </div>
           </div>
         </div>
@@ -1013,6 +1024,10 @@
                 <button type="button" class="demo-scenario-btn" data-demo="school">03 · Dershane Bilgi</button>
               </div>
               <div class="demo-thread" id="demo-thread" aria-live="polite"></div>
+              <form class="demo-input-form" id="demo-input-form">
+                <input type="text" id="demo-custom-input" class="demo-input" placeholder="Kendiniz test edin... (örn. Yarın 15:00 randevu veya 3 kahve siparişi)" autocomplete="off">
+                <button type="submit" class="btn btn-primary btn-sm">Gönder</button>
+              </form>
             </div>
 
             <div class="demo-record-col">
@@ -1027,6 +1042,163 @@
                 <span style="font-size:0.82rem; color:var(--ink-muted);">Sesli mesaj ve yazılı sohbet destekli · 7/24 aktif</span>
                 <a href="#iletisim" class="service-action-link" data-select-service="ai">İşletmenize kurun →</a>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INTERACTIVE PROJECT SCOPE & TIMELINE ESTIMATOR ===== -->
+    <section id="planlayici" class="section section-bordered">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="mono-label">İnteraktif Mimari Planlayıcı</div>
+            <h2>Projenizin kapsamını ve <span class="serif-accent">teslim planını</span> anında kurgulayın.</h2>
+          </div>
+          <p>
+            İşletme ölçeğinizi ve ihtiyacınız olan modülleri seçin; önerilen teknoloji yığınını ve tahmini teslim takvimini canlı olarak görün.
+          </p>
+        </div>
+
+        <div class="estimator-grid" data-reveal>
+          <div class="estimator-controls">
+            <div>
+              <div class="est-step-head">
+                <h3>1. İşletme Ölçeği</h3>
+                <span>ADIM 01 / 03</span>
+              </div>
+              <div class="est-scale-grid" id="est-scale-grid">
+                <button type="button" class="est-scale-btn is-active" data-scale="kobi" data-mult="1">
+                  <strong>Tek Şube / KOBİ</strong>
+                  <span>Hızlı kurulum &amp; yalın yönetim</span>
+                </button>
+                <button type="button" class="est-scale-btn" data-scale="growth" data-mult="1.3">
+                  <strong>Büyüyen / Çok Şubeli</strong>
+                  <span>Şube bazlı yetkilendirme</span>
+                </button>
+                <button type="button" class="est-scale-btn" data-scale="enterprise" data-mult="1.65">
+                  <strong>Kurumsal / Yüksek Trafik</strong>
+                  <span>Özel SLA &amp; çoklu entegrasyon</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="est-step-head">
+                <h3>2. İhtiyaç Duyulan Modüller</h3>
+                <span>ADIM 02 / 03</span>
+              </div>
+              <div class="est-modules-grid" id="est-modules-grid">
+                <button type="button" class="est-module-btn is-selected" data-mod="Kurumsal Web Sitesi" data-weeks="1.5" data-stack="Next.js,Teknik SEO">
+                  <span>Kurumsal Web Sitesi</span>
+                  <span class="est-module-weeks">~1-2 hf</span>
+                </button>
+                <button type="button" class="est-module-btn" data-mod="Mobil Uygulama (iOS/Android)" data-weeks="4" data-stack="iOS & Android,REST API">
+                  <span>Mobil Uygulama (iOS/Android)</span>
+                  <span class="est-module-weeks">~4 hf</span>
+                </button>
+                <button type="button" class="est-module-btn is-selected" data-mod="WhatsApp Yapay Zekâ Asistanı" data-weeks="1.5" data-stack="WhatsApp API,LLM & Sesli NLP">
+                  <span>WhatsApp Yapay Zekâ Asistanı</span>
+                  <span class="est-module-weeks">~1-2 hf</span>
+                </button>
+                <button type="button" class="est-module-btn" data-mod="İşletme ERP / CRM / Stok" data-weeks="3.5" data-stack="FastAPI,PostgreSQL">
+                  <span>İşletme ERP / CRM / Stok</span>
+                  <span class="est-module-weeks">~3-4 hf</span>
+                </button>
+                <button type="button" class="est-module-btn" data-mod="DershaneERP Eğitim Sistemi" data-weeks="2" data-stack="DershaneERP,Veli Portalı">
+                  <span>DershaneERP Eğitim Sistemi</span>
+                  <span class="est-module-weeks">~2 hf</span>
+                </button>
+                <button type="button" class="est-module-btn" data-mod="E-Ticaret & Sanal POS" data-weeks="2.5" data-stack="E-Ticaret Motoru,Sanal POS">
+                  <span>E-Ticaret &amp; Sanal POS</span>
+                  <span class="est-module-weeks">~2-3 hf</span>
+                </button>
+                <button type="button" class="est-module-btn" data-mod="Akıllı NFC & QR Ürünleri" data-weeks="1" data-stack="Logolu NFC/QR,Dijital Menü">
+                  <span>Akıllı NFC &amp; QR Ürünleri</span>
+                  <span class="est-module-weeks">~1 hf</span>
+                </button>
+                <button type="button" class="est-module-btn" data-mod="SEO & Sosyal Medya Yönetimi" data-weeks="1" data-stack="Google SEO,İçerik & Reels">
+                  <span>SEO &amp; Sosyal Medya Yönetimi</span>
+                  <span class="est-module-weeks">Sürekli</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="est-step-head">
+                <h3>3. Ek Entegrasyonlar</h3>
+                <span>ADIM 03 / 03</span>
+              </div>
+              <div class="est-modules-grid" id="est-integrations-grid">
+                <button type="button" class="est-module-btn" data-mod="E-Fatura / E-İmza Entegrasyonu" data-weeks="1" data-stack="E-Fatura API">
+                  <span>E-Fatura / E-İmza</span>
+                  <span class="est-module-weeks">+1 hf</span>
+                </button>
+                <button type="button" class="est-module-btn" data-mod="Sanal POS & Ödeme Kuruluşu" data-weeks="0.5" data-stack="iyzico / POS">
+                  <span>Sanal POS &amp; Ödeme</span>
+                  <span class="est-module-weeks">+3 gün</span>
+                </button>
+                <button type="button" class="est-module-btn" data-mod="SMS & E-Posta Otomasyonu" data-weeks="0.5" data-stack="SMS Gateway">
+                  <span>SMS &amp; E-Posta Otomasyonu</span>
+                  <span class="est-module-weeks">+2 gün</span>
+                </button>
+                <button type="button" class="est-module-btn" data-mod="Mevcut ERP / API Bağlantısı" data-weeks="1.5" data-stack="Özel Web Servis">
+                  <span>Mevcut ERP / API Bağlantısı</span>
+                  <span class="est-module-weeks">+1-2 hf</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Architectural Blueprint Summary -->
+          <div class="estimator-output">
+            <div class="est-out-head">
+              <span>Canlı Mimari Özet</span>
+              <span id="est-scale-badge">KOBİ</span>
+            </div>
+            <div class="est-out-body">
+              <div class="est-kpi-row">
+                <div class="est-kpi">
+                  <label>Tahmini Süre</label>
+                  <strong id="est-duration">2 – 3 Hafta</strong>
+                </div>
+                <div class="est-kpi">
+                  <label>Seçili Bileşen</label>
+                  <strong id="est-count">2 Modül</strong>
+                </div>
+              </div>
+
+              <div>
+                <div class="service-sublabel" style="margin-bottom:8px;">Aşamalı Teslim Planı</div>
+                <div class="est-timeline-bar" aria-hidden="true">
+                  <div class="est-phase-1"></div>
+                  <div class="est-phase-2"></div>
+                  <div class="est-phase-3"></div>
+                  <div class="est-phase-4"></div>
+                </div>
+                <div class="est-timeline-legend">
+                  <span>Analiz</span>
+                  <span>Tasarım</span>
+                  <span>Geliştirme</span>
+                  <span>Yayın</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="service-sublabel" style="margin-bottom:8px;">Önerilen Teknoloji Yığını</div>
+                <div class="est-stack-list" id="est-stack-list"></div>
+              </div>
+
+              <div>
+                <div class="service-sublabel" style="margin-bottom:8px;">Kapsam Özeti</div>
+                <ul class="est-deliverables" id="est-deliverables"></ul>
+              </div>
+
+              <a href="#iletisim" class="btn btn-primary" id="est-transfer-btn" style="width:100%;">
+                Bu Mimari Planla Teklif Al
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
             </div>
           </div>
         </div>
@@ -1396,6 +1568,22 @@
       </div>
     </div>
   </footer>
+
+  <!-- Command Palette Modal (⌘K) -->
+  <div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Hızlı Arama">
+    <div class="cmd-dialog">
+      <div class="cmd-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Hizmet, ürün veya bölüm ara... (örn. DershaneERP, NFC, E-fatura)" autocomplete="off">
+        <span class="cmd-kbd">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+      <div class="cmd-foot">
+        <span>↑↓ Gezin · Enter Seç</span>
+        <span>ARFCODE Hızlı Erişim</span>
+      </div>
+    </div>
+  </div>
 
   <!-- KVKK Modal -->
   <div class="modal-backdrop" id="kvkk-modal" role="dialog" aria-modal="true" aria-labelledby="kvkk-title">
