@@ -1,10 +1,24 @@
 /* ==========================================================================
-   ARFCODE — Clean Interactions
-   No bloat, no gimmicks.
+   ARFCODE — Refined Editorial Interactions
+   Searchable catalog, scroll-spy, click-to-inquire, restrained motion.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
   const isEnglish = document.documentElement.lang === 'en';
+
+  function normalizeText(str) {
+    return (str || '')
+      .toLocaleLowerCase('tr-TR')
+      .replace(/ğ/g, 'g')
+      .replace(/ü/g, 'u')
+      .replace(/ş/g, 's')
+      .replace(/ı/g, 'i')
+      .replace(/İ/g, 'i')
+      .replace(/ö/g, 'o')
+      .replace(/ç/g, 'c')
+      .replace(/â/g, 'a')
+      .trim();
+  }
 
   // --------------------------------------------------------------------------
   // 1. Mobile Navigation Drawer
@@ -25,17 +39,18 @@ document.addEventListener('DOMContentLoaded', () => {
   menuOpenBtn?.addEventListener('click', () => toggleDrawer(true));
   menuCloseBtn?.addEventListener('click', () => toggleDrawer(false));
   backdrop?.addEventListener('click', () => toggleDrawer(false));
-
   drawer?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => toggleDrawer(false));
   });
 
   // --------------------------------------------------------------------------
-  // 2. Hero Product Showcase Tabs
+  // 2. Hero Product Showcase Tabs + Restrained Auto-Rotation
   // --------------------------------------------------------------------------
-  const showcaseTabs = document.querySelectorAll('.showcase-tab');
+  const showcase = document.querySelector('.hero-showcase');
+  const showcaseTabs = Array.from(document.querySelectorAll('.showcase-tab'));
   const showcasePanels = document.querySelectorAll('.showcase-panel');
   const showcaseCaption = document.getElementById('showcase-caption');
+  const progressFill = document.getElementById('showcase-progress-fill');
 
   const captions = isEnglish
     ? {
@@ -49,85 +64,266 @@ document.addEventListener('DOMContentLoaded', () => {
         'panel-stock': '<strong>Stok &amp; Otomasyon</strong> — Anlık stok, şube ve sipariş takip yönetimi.'
       };
 
-  showcaseTabs.forEach((tab) => {
+  let activeTabIndex = 0;
+  let showcasePaused = false;
+  let progressTick = 0;
+  const ROTATE_MS = 6000;
+  const TICK_MS = 100;
+
+  function activateShowcaseTab(index) {
+    const tab = showcaseTabs[index];
+    if (!tab) return;
+    activeTabIndex = index;
+    const targetId = tab.dataset.target;
+
+    showcaseTabs.forEach((t, i) => {
+      const active = i === index;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+
+    showcasePanels.forEach((panel) => {
+      panel.classList.toggle('is-active', panel.id === targetId);
+    });
+
+    if (showcaseCaption && captions[targetId]) {
+      const span = showcaseCaption.querySelector('span');
+      if (span) span.innerHTML = captions[targetId];
+    }
+
+    progressTick = 0;
+    if (progressFill) progressFill.style.width = '0%';
+  }
+
+  showcaseTabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
-      const targetId = tab.dataset.target;
-      showcaseTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      showcasePanels.forEach((panel) => {
-        panel.classList.toggle('is-active', panel.id === targetId);
-      });
-      if (showcaseCaption && captions[targetId]) {
-        const span = showcaseCaption.querySelector('span');
-        if (span) span.innerHTML = captions[targetId];
-      }
+      activateShowcaseTab(index);
+      showcasePaused = true;
     });
   });
 
+  showcase?.addEventListener('mouseenter', () => { showcasePaused = true; });
+  showcase?.addEventListener('mouseleave', () => { showcasePaused = false; });
+
+  if (showcaseTabs.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      if (showcasePaused) return;
+      progressTick += TICK_MS;
+      const pct = Math.min(100, (progressTick / ROTATE_MS) * 100);
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (progressTick >= ROTATE_MS) {
+        activateShowcaseTab((activeTabIndex + 1) % showcaseTabs.length);
+      }
+    }, TICK_MS);
+  }
+
   // --------------------------------------------------------------------------
-  // 3. 10-Category Catalog Filter & Quick Jump
+  // 3. 10-Category Catalog Filter, Instant Search & Scroll-Spy
   // --------------------------------------------------------------------------
   const catalogButtons = document.querySelectorAll('.catalog-index-btn');
-  const serviceBlocks = document.querySelectorAll('.service-block');
+  const serviceBlocks = Array.from(document.querySelectorAll('.service-block'));
   const resetBtn = document.getElementById('catalog-reset');
+  const searchInput = document.getElementById('catalog-search');
+  const searchClear = document.getElementById('catalog-search-clear');
+  const catalogCount = document.getElementById('catalog-count');
+  const catalogEmpty = document.getElementById('catalog-empty');
 
-  function applyCatalogFilter(filterId, shouldScroll = false) {
-    catalogButtons.forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.filter === filterId);
-    });
+  let currentFilter = 'all';
+
+  function updateCatalogView(shouldScroll = false) {
+    const rawQuery = searchInput ? searchInput.value.trim() : '';
+    const query = normalizeText(rawQuery);
+
+    if (searchClear) {
+      searchClear.classList.toggle('is-visible', rawQuery.length > 0);
+    }
+
+    let visibleBlocks = 0;
+    let visibleItems = 0;
 
     serviceBlocks.forEach((block) => {
-      const visible = filterId === 'all' || block.id === filterId;
-      block.classList.toggle('is-hidden', !visible);
+      const matchesFilter = currentFilter === 'all' || block.id === currentFilter;
+      const titleText = normalizeText(block.querySelector('.service-title')?.textContent);
+      const descText = normalizeText(block.querySelector('.service-desc')?.textContent);
+      const items = Array.from(block.querySelectorAll('.service-items-grid li'));
+
+      let blockHasItemMatch = false;
+      let matchedItemCount = 0;
+
+      items.forEach((li) => {
+        const itemText = normalizeText(li.textContent);
+        if (!query) {
+          li.classList.remove('is-match-dim', 'is-match-hit');
+          matchedItemCount++;
+        } else if (itemText.includes(query)) {
+          li.classList.remove('is-match-dim');
+          li.classList.add('is-match-hit');
+          blockHasItemMatch = true;
+          matchedItemCount++;
+        } else {
+          li.classList.remove('is-match-hit');
+          li.classList.add('is-match-dim');
+        }
+      });
+
+      const matchesQuery = !query || titleText.includes(query) || descText.includes(query) || blockHasItemMatch;
+      const isVisible = matchesFilter && matchesQuery;
+
+      block.classList.toggle('is-hidden', !isVisible);
+
+      if (isVisible) {
+        visibleBlocks++;
+        visibleItems += query && !blockHasItemMatch ? items.length : matchedItemCount;
+      }
     });
 
+    if (catalogCount) {
+      catalogCount.textContent = isEnglish
+        ? `${visibleBlocks} categories · ${visibleItems} services`
+        : `${visibleBlocks} kategori · ${visibleItems} hizmet`;
+    }
+
+    if (catalogEmpty) {
+      catalogEmpty.classList.toggle('is-visible', visibleBlocks === 0);
+    }
+
     if (resetBtn) {
-      resetBtn.classList.toggle('is-visible', filterId !== 'all');
+      resetBtn.classList.toggle('is-visible', currentFilter !== 'all' || rawQuery.length > 0);
     }
 
     if (shouldScroll) {
-      const target = filterId === 'all'
+      const target = currentFilter === 'all'
         ? document.getElementById('hizmetler') || document.getElementById('services')
-        : document.getElementById(filterId);
+        : document.getElementById(currentFilter);
       target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
   catalogButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      applyCatalogFilter(btn.dataset.filter, true);
+      currentFilter = btn.dataset.filter;
+      catalogButtons.forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+        b.classList.remove('is-inview');
+      });
+      updateCatalogView(true);
     });
+  });
+
+  searchInput?.addEventListener('input', () => {
+    if (currentFilter !== 'all' && searchInput.value.trim().length > 0) {
+      currentFilter = 'all';
+      catalogButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.filter === 'all'));
+    }
+    updateCatalogView(false);
+  });
+
+  searchClear?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    updateCatalogView(false);
+    searchInput?.focus();
   });
 
   resetBtn?.addEventListener('click', () => {
-    applyCatalogFilter('all', false);
+    currentFilter = 'all';
+    if (searchInput) searchInput.value = '';
+    catalogButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.filter === 'all'));
+    updateCatalogView(false);
   });
 
-  // Ensure discipline strip anchor pills reset any active filter before jumping
   document.querySelectorAll('.discipline-pill, .footer-col a[href^="#hizmet-"], .footer-col a[href^="#service-"]').forEach((link) => {
     link.addEventListener('click', () => {
-      applyCatalogFilter('all', false);
+      currentFilter = 'all';
+      if (searchInput) searchInput.value = '';
+      catalogButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.filter === 'all'));
+      updateCatalogView(false);
     });
   });
 
+  // Scroll-Spy for Sticky Left Catalog Index
+  if ('IntersectionObserver' in window && serviceBlocks.length) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        if (currentFilter !== 'all') return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            catalogButtons.forEach((b) => {
+              b.classList.toggle('is-inview', b.dataset.filter === entry.target.id);
+            });
+          }
+        });
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+    );
+    serviceBlocks.forEach((block) => spyObserver.observe(block));
+  }
+
   // --------------------------------------------------------------------------
-  // 4. Pre-select Service in Contact Form
+  // 4. Pre-select Service (Category Buttons & Click-to-Inquire Service Items)
   // --------------------------------------------------------------------------
   const serviceSelect = document.getElementById('service');
+  const messageTextarea = document.getElementById('message');
+  const contactSection = document.getElementById('iletisim') || document.getElementById('contact');
+
   document.querySelectorAll('[data-select-service]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const val = trigger.getAttribute('data-select-service');
-      if (serviceSelect && val) {
-        serviceSelect.value = val;
-      }
+      if (serviceSelect && val) serviceSelect.value = val;
+    });
+  });
+
+  serviceBlocks.forEach((block) => {
+    const serviceKey = block.getAttribute('data-service-key');
+    block.querySelectorAll('.service-items-grid li').forEach((li) => {
+      li.title = isEnglish ? 'Click to request a quote for this service' : 'Bu hizmet için teklif istemek üzere tıklayın';
+      li.addEventListener('click', () => {
+        const itemName = li.textContent.trim();
+        if (serviceSelect && serviceKey) serviceSelect.value = serviceKey;
+        if (messageTextarea) {
+          messageTextarea.value = isEnglish
+            ? `I would like to request information and a quote regarding "${itemName}".`
+            : `"${itemName}" hizmeti hakkında detaylı bilgi ve teklif almak istiyorum.`;
+        }
+        contactSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => document.getElementById('name')?.focus(), 450);
+      });
     });
   });
 
   // --------------------------------------------------------------------------
-  // 5. KVKK / Privacy Modal
+  // 5. Subtle Scroll Reveal & Back-to-Top
+  // --------------------------------------------------------------------------
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-revealed'));
+  }
+
+  const backToTopBtn = document.getElementById('back-to-top');
+  if (backToTopBtn) {
+    window.addEventListener('scroll', () => {
+      backToTopBtn.classList.toggle('is-visible', window.scrollY > 520);
+    }, { passive: true });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 6. KVKK / Privacy Modal
   // --------------------------------------------------------------------------
   const kvkkModal = document.getElementById('kvkk-modal');
   const openKvkkLinks = [document.getElementById('open-kvkk'), document.getElementById('footer-kvkk')];
@@ -159,7 +355,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --------------------------------------------------------------------------
-  // 6. Contact Form Submission (CallMeBot WhatsApp Notification)
+  // 7. Contact Form Submission (CallMeBot WhatsApp Notification)
   // --------------------------------------------------------------------------
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
@@ -208,4 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
     contactForm.reset();
     if (submitBtn) submitBtn.disabled = false;
   });
+
+  // Initial count sync
+  updateCatalogView(false);
 });

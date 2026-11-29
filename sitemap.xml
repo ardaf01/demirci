@@ -2,26 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://arfcode.com/</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://arfcode.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://arfcode.com/index-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://arfcode.com/" />
-    <lastmod>2026-07-05</lastmod>
+    <loc>https://arfcode.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://arfcode.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://arfcode.dev/index-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arfcode.dev/" />
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://arfcode.com/index-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://arfcode.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://arfcode.com/index-en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://arfcode.com/" />
-    <lastmod>2026-07-07</lastmod>
+    <loc>https://arfcode.dev/index-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://arfcode.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://arfcode.dev/index-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arfcode.dev/" />
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arfcode.com/menu-demo.html</loc>
-    <lastmod>2026-07-07</lastmod>
+    <loc>https://arfcode.dev/menu-demo.html</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -139,6 +139,10 @@
               </div>
             </div>
 
+            <div class="showcase-progress" aria-hidden="true">
+              <div class="showcase-progress-fill" id="showcase-progress-fill"></div>
+            </div>
+
             <div class="showcase-caption" id="showcase-caption">
               <span><strong>DershaneERP</strong> — Students, parents, billing, and schedules in one dashboard.</span>
               <a href="#products" class="service-action-link">Details</a>
@@ -183,7 +187,21 @@
           </aside>
 
           <div class="catalog-list">
-            <article class="service-block" id="service-01">
+            <div class="catalog-toolbar">
+              <div class="catalog-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="search" id="catalog-search" class="catalog-search-input" placeholder="Search services... (e.g. WhatsApp, NFC, ERP)" aria-label="Search service catalog">
+                <button type="button" id="catalog-search-clear" class="catalog-search-clear" aria-label="Clear search">×</button>
+              </div>
+              <span class="catalog-count" id="catalog-count">10 categories · 107 services</span>
+            </div>
+
+            <div class="catalog-empty" id="catalog-empty">
+              <p>No matching service found. We can build a custom solution tailored to your exact workflow.</p>
+              <a href="#contact" class="btn btn-primary btn-sm">Send Custom Inquiry</a>
+            </div>
+
+            <article class="service-block" id="service-01" data-service-key="web">
               <div class="service-block-head">
                 <span class="service-num">01</span>
                 <div>
@@ -647,6 +665,13 @@
       </div>
     </div>
   </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
 
   <a href="https://wa.me/905384478018" target="_blank" rel="noopener noreferrer" class="wa-quick-link" aria-label="Contact on WhatsApp">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
