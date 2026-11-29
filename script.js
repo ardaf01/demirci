@@ -395,6 +395,113 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --------------------------------------------------------------------------
+  // 5e. Interactive WhatsApp AI Simulation Playground
+  // --------------------------------------------------------------------------
+  const demoButtons = document.querySelectorAll('.demo-scenario-btn');
+  const demoThread = document.getElementById('demo-thread');
+  const demoRecordTitle = document.getElementById('demo-record-title');
+  const demoRecordStatus = document.getElementById('demo-record-status');
+  const demoRecordRows = document.getElementById('demo-record-rows');
+
+  const demoData = {
+    order: {
+      title: 'SİPARİŞ KAYDI #4821',
+      status: 'MUTFAĞA İLETİLDİ',
+      messages: [
+        { role: 'user', meta: 'Müşteri · Sesli Mesaj (0:06)', text: '“İki adet dana antrikot, bir tane ev yapımı limonata gönderebilir misiniz? Adres aynı.”' },
+        { role: 'ai', meta: 'ARFCODE WhatsApp AI · 1.2 sn', text: 'Sesli mesajınız alındı. 2x Dana Antrikot ve 1x Limonata siparişiniz kayıtlı adresiniz için oluşturuldu. Tahmini teslimat 25 dk.' }
+      ],
+      rows: [
+        ['KANAL', 'WhatsApp Sesli -> Metin'],
+        ['ÜRÜNLER', '2x Antrikot, 1x Limonata'],
+        ['ADRES', 'Kayıtlı Müşteri Profili'],
+        ['ERP / POS', 'Stoktan otomatik düşüldü']
+      ]
+    },
+    appointment: {
+      title: 'RANDEVU KAYDI #1094',
+      status: 'TAKVİME EKLENDİ',
+      messages: [
+        { role: 'user', meta: 'Müşteri · Yazılı Mesaj', text: 'Yarın öğleden sonra 14:30 civarı müsait randevunuz var mı?' },
+        { role: 'ai', meta: 'ARFCODE WhatsApp AI · 0.9 sn', text: 'Yarın 14:30 seansı müsait. Randevunuzu adınıza oluşturdum; 2 saat önce otomatik hatırlatma mesajı iletilecektir.' }
+      ],
+      rows: [
+        ['TARİH / SAAT', 'Yarın · 14:30'],
+        ['DURUM', 'Çakışma kontrolü geçti'],
+        ['HATIRLATMA', 'SMS & WhatsApp zamanlandı'],
+        ['CRM', 'Müşteri kartına işlendi']
+      ]
+    },
+    school: {
+      title: 'DERSHANEERP · VELİ TALEBİ',
+      status: 'VELİYE YANITLANDI',
+      messages: [
+        { role: 'user', meta: 'Veli · Yazılı Mesaj', text: 'Merhaba, 11. sınıf TYT grubu kayıt ve taksit bilgisi alabilir miyim?' },
+        { role: 'ai', meta: 'ARFCODE WhatsApp AI · 1.1 sn', text: 'Merhaba. 11. sınıf TYT hafta sonu ve hafta içi gruplarımız mevcut. Eğitim danışmanımızla ücretsiz görüşme için yarın 16:00 uygun mu?' }
+      ],
+      rows: [
+        ['PROGRAM', '11. Sınıf TYT Hazırlık'],
+        ['KAYNAK', 'WhatsApp Ön Kayıt'],
+        ['DERSHANEERP', 'Aday veli listesine eklendi'],
+        ['SONRAKİ ADIM', 'Görüşme randevusu önerildi']
+      ]
+    }
+  };
+
+  function renderDemoScenario(key) {
+    const scenario = demoData[key];
+    if (!scenario || !demoThread || !demoRecordRows) return;
+
+    demoButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.demo === key));
+
+    demoThread.innerHTML = scenario.messages
+      .map((m) => `
+        <div class="demo-msg demo-msg-${m.role}">
+          <span class="demo-msg-meta">${m.meta}</span>
+          ${m.text}
+        </div>
+      `)
+      .join('');
+
+    if (demoRecordTitle) demoRecordTitle.textContent = scenario.title;
+    if (demoRecordStatus) demoRecordStatus.textContent = scenario.status;
+
+    demoRecordRows.innerHTML = scenario.rows
+      .map(([k, v]) => `
+        <div class="demo-record-row">
+          <span>${k}</span>
+          <strong>${v}</strong>
+        </div>
+      `)
+      .join('');
+  }
+
+  demoButtons.forEach((btn) => {
+    btn.addEventListener('click', () => renderDemoScenario(btn.dataset.demo));
+  });
+
+  if (demoThread) renderDemoScenario('order');
+
+  // --------------------------------------------------------------------------
+  // 5f. Copy-to-Clipboard Contact Buttons
+  // --------------------------------------------------------------------------
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.getAttribute('data-copy');
+      if (!value || !navigator.clipboard) return;
+      navigator.clipboard.writeText(value).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Kopyalandı';
+        btn.classList.add('is-copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('is-copied');
+        }, 1800);
+      }).catch(() => {});
+    });
+  });
+
+  // --------------------------------------------------------------------------
   // 6. KVKK / Privacy Modal
   // --------------------------------------------------------------------------
   const kvkkModal = document.getElementById('kvkk-modal');

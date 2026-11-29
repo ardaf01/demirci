@@ -2090,3 +2090,240 @@ ul, ol {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   STAGE 3 ELEVATIONS: INTERACTIVE AI PLAYGROUND & TECH ECOSYSTEM GRID
+   ========================================================================== */
+
+.demo-stage {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.demo-chat-col {
+  padding: clamp(24px, 3.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.demo-scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.demo-scenario-btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  background: var(--bg);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.demo-scenario-btn:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.demo-scenario-btn.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.demo-thread {
+  min-height: 220px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.demo-msg {
+  max-width: 86%;
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.demo-msg-user {
+  align-self: flex-end;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.demo-msg-ai {
+  align-self: flex-start;
+  background: var(--bg);
+  color: var(--ink-2);
+  border: 1px solid var(--border-strong);
+}
+
+.demo-msg-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+  opacity: 0.7;
+}
+
+.demo-record-col {
+  border-left: 1px solid var(--border);
+  background: var(--bg-subtle);
+  padding: clamp(24px, 3.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.demo-record-card {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.demo-record-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.demo-record-status {
+  color: var(--success);
+  background: var(--success-bg);
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.demo-record-rows {
+  padding: 8px 16px;
+}
+
+.demo-record-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+.demo-record-row:last-child {
+  border-bottom: none;
+}
+
+.demo-record-row span:first-child {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+}
+
+.demo-record-row strong {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Technology & Integration Ecosystem Grid */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--border);
+}
+
+.tech-cell {
+  padding: 22px 20px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  transition: background-color 0.15s;
+}
+
+.tech-cell:hover {
+  background: var(--bg-subtle);
+}
+
+.tech-cell-cat {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin-bottom: 6px;
+}
+
+.tech-cell strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Copy micro-button in contact */
+.contact-channel-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.copy-btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  color: var(--ink-muted);
+  background: var(--bg);
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.copy-btn:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.copy-btn.is-copied {
+  border-color: var(--success);
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+@media (max-width: 1024px) {
+  .demo-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-record-col {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

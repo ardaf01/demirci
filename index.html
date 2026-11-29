@@ -998,6 +998,38 @@
             </div>
           </article>
         </div>
+        <!-- Live Interactive WhatsApp AI Simulation -->
+        <div style="margin-top: 48px;" data-reveal>
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px;">
+            <div class="mono-label">Canlı Önizleme — WhatsApp AI Sipariş &amp; Randevu Akışı</div>
+            <span style="font-size:0.84rem; color:var(--ink-muted);">Bir senaryo seçerek yapay zekânın talebi sisteme nasıl aktardığını inceleyin.</span>
+          </div>
+
+          <div class="demo-stage">
+            <div class="demo-chat-col">
+              <div class="demo-scenarios" role="tablist" aria-label="AI Senaryoları">
+                <button type="button" class="demo-scenario-btn is-active" data-demo="order">01 · Restoran Siparişi</button>
+                <button type="button" class="demo-scenario-btn" data-demo="appointment">02 · Randevu Talebi</button>
+                <button type="button" class="demo-scenario-btn" data-demo="school">03 · Dershane Bilgi</button>
+              </div>
+              <div class="demo-thread" id="demo-thread" aria-live="polite"></div>
+            </div>
+
+            <div class="demo-record-col">
+              <div class="demo-record-card">
+                <div class="demo-record-head">
+                  <span id="demo-record-title">ERP / SİPARİŞ KAYDI</span>
+                  <span class="demo-record-status" id="demo-record-status">OTOMATİK İŞLENDİ</span>
+                </div>
+                <div class="demo-record-rows" id="demo-record-rows"></div>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <span style="font-size:0.82rem; color:var(--ink-muted);">Sesli mesaj ve yazılı sohbet destekli · 7/24 aktif</span>
+                <a href="#iletisim" class="service-action-link" data-select-service="ai">İşletmenize kurun →</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1034,6 +1066,23 @@
             <span class="process-step-num">04 / BÜYÜME</span>
             <h3>Yayın &amp; Sürekli Destek</h3>
             <p>Canlıya geçiş, performans ve SEO kontrollerinin ardından bakım, güncelleme ve büyüme süreçlerinde yanınızdayız.</p>
+          </div>
+        </div>
+
+        <!-- Technology & Integration Ecosystem -->
+        <div style="margin-top: 56px;" data-reveal>
+          <div class="mono-label" style="margin-bottom: 18px;">Teknoloji &amp; Entegrasyon Ekosistemi</div>
+          <div class="tech-grid">
+            <div class="tech-cell"><span class="tech-cell-cat">Web &amp; Arayüz</span><strong>React · Next.js</strong></div>
+            <div class="tech-cell"><span class="tech-cell-cat">Backend &amp; API</span><strong>Python · FastAPI</strong></div>
+            <div class="tech-cell"><span class="tech-cell-cat">Mobil</span><strong>iOS &amp; Android</strong></div>
+            <div class="tech-cell"><span class="tech-cell-cat">Veritabanı</span><strong>PostgreSQL · Redis</strong></div>
+            <div class="tech-cell"><span class="tech-cell-cat">Yapay Zekâ</span><strong>LLM · Sesli NLP</strong></div>
+            <div class="tech-cell"><span class="tech-cell-cat">Mesajlaşma</span><strong>WhatsApp Business API</strong></div>
+            <div class="tech-cell"><span class="tech-cell-cat">Ödeme</span><strong>Sanal POS · iyzico</strong></div>
+            <div class="tech-cell"><span class="tech-cell-cat">Resmi Dönüşüm</span><strong>E-Fatura · E-İmza</strong></div>
+            <div class="tech-cell"><span class="tech-cell-cat">Fiziksel Bağlantı</span><strong>Akıllı NFC &amp; QR</strong></div>
+            <div class="tech-cell"><span class="tech-cell-cat">Görünürlük</span><strong>Google SEO &amp; Harita</strong></div>
           </div>
         </div>
       </div>
@@ -1199,11 +1248,17 @@
               </div>
               <div class="contact-channel">
                 <span class="contact-channel-label">Telefon &amp; WhatsApp</span>
-                <a href="https://wa.me/905384478018" target="_blank" rel="noopener noreferrer" class="contact-channel-val">+90 538 447 80 18</a>
+                <div class="contact-channel-actions">
+                  <a href="https://wa.me/905384478018" target="_blank" rel="noopener noreferrer" class="contact-channel-val">+90 538 447 80 18</a>
+                  <button type="button" class="copy-btn" data-copy="+90 538 447 80 18">Kopyala</button>
+                </div>
               </div>
               <div class="contact-channel">
                 <span class="contact-channel-label">E-posta</span>
-                <a href="mailto:destek@arfcode.com" class="contact-channel-val">destek@arfcode.com</a>
+                <div class="contact-channel-actions">
+                  <a href="mailto:destek@arfcode.com" class="contact-channel-val">destek@arfcode.com</a>
+                  <button type="button" class="copy-btn" data-copy="destek@arfcode.com">Kopyala</button>
+                </div>
               </div>
             </div>
           </div>
