@@ -1037,10 +1037,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (open && aiMessages && aiMessages.children.length === 0) {
       addAiMessage(
         'bot',
-        'Merhaba, ben <strong>ARFCODE AI Danışman</strong>. 10 hizmet kategorimiz, DershaneERP, WhatsApp AI veya NFC/QR ürünlerimiz hakkında soru sorabilir ya da doğrudan hızlı teklif kaydı oluşturabilirsiniz.',
+        'Merhaba, <strong>ARFCODE</strong>\'a hoş geldiniz. Hizmetlerimiz, DershaneERP, WhatsApp çözümlerimiz veya NFC/QR ürünlerimiz hakkında soru sorabilir, dilerseniz hızlıca teklif bırakabilirsiniz.',
         [
-          { label: 'Mimari Planlayıcı →', href: '#planlayici' },
-          { label: 'Hızlı Teklif Al', startLead: true }
+          { label: 'Proje Planlayıcı →', href: '#planlayici' },
+          { label: 'Teklif Al', startLead: true }
         ]
       );
     }
@@ -1142,7 +1142,7 @@ document.addEventListener('DOMContentLoaded', () => {
         aiLeadStage = 'idle';
 
         const payload =
-          `ARFCODE AI Danışman Talebi\n` +
+          `ARFCODE Web Sohbet Talebi\n` +
           `İsim/Kurum: ${aiLead.name}\n` +
           `Telefon: ${aiLead.phone}\n` +
           `İhtiyaç: ${aiLead.detail}`;

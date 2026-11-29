@@ -3378,3 +3378,228 @@ ul, ol {
     bottom: 16px;
   }
 }
+
+/* ==========================================================================
+   HUMAN DESIGNER ART-DIRECTION REFINEMENT
+   Warm gallery white, restrained typography, zero AI-template tells.
+   ========================================================================== */
+
+:root {
+  --bg:            #ffffff;
+  --bg-subtle:     #faf9f6;
+  --bg-muted:      #f2f1ec;
+  --border:        #eae9e4;
+  --border-strong: #dcdad3;
+  --ink:           #15161a;
+  --ink-2:         #383b44;
+  --ink-muted:     #6c707a;
+  --ink-faint:     #969aa3;
+}
+
+/* Remove artificial graph-paper / dot-grid backgrounds everywhere */
+.hero,
+.sector-blueprint,
+.nfc-visual,
+.nfc-preview-stage {
+  background-image: none !important;
+}
+
+.hero::after {
+  display: none;
+}
+
+.hero {
+  background-color: var(--bg);
+  padding-block: clamp(68px, 8.5vw, 124px) clamp(64px, 7vw, 104px);
+}
+
+.section {
+  padding-block: clamp(84px, 10vw, 136px);
+}
+
+/* Humanize section kickers: calm editorial phrasing instead of loud mono uppercase */
+.mono-label {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--navy);
+  gap: 8px;
+}
+
+.mono-label::before {
+  width: 14px;
+  height: 1.5px;
+  opacity: 0.7;
+}
+
+.hero-title {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.section-header h2,
+.contact-info h2 {
+  font-weight: 600;
+  letter-spacing: -0.032em;
+}
+
+/* Gallery-grade tactile surfaces: no hard black frames or offset neo-brutalist shadows */
+.hero-showcase,
+.sector-stage,
+.demo-stage,
+.nfc-studio,
+.estimator-controls,
+.roi-inputs,
+.roi-output,
+.contact-form-card {
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: 0 10px 34px -16px rgba(21, 22, 26, 0.07);
+}
+
+.blueprint-node.is-primary,
+.nfc-stand-card {
+  box-shadow: 0 6px 20px -10px rgba(5, 21, 117, 0.12);
+}
+
+.nfc-stand-mockup {
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 48px -20px rgba(21, 22, 26, 0.16);
+}
+
+.nfc-stand-mockup.finish-dark,
+.nfc-stand-mockup.finish-navy {
+  box-shadow: 0 24px 48px -18px rgba(5, 21, 117, 0.24);
+}
+
+/* Airy, magazine-clean Estimator Output card (replaces harsh black header bar) */
+.estimator-output {
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px -18px rgba(21, 22, 26, 0.09);
+}
+
+.est-out-head {
+  background: var(--bg-subtle);
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+}
+
+.est-out-head span {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  opacity: 1;
+}
+
+.est-out-head span:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--navy);
+  background: var(--navy-tint);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+/* Soften dark top borders into refined hairlines */
+.catalog-list,
+.why-grid,
+.process-grid,
+.tech-grid,
+.faq-list {
+  border-top: 1px solid var(--border-strong);
+}
+
+/* Calm, refined single bottom-right ARFCODE assistant launcher (no corner clutter) */
+.wa-quick-link,
+.back-to-top {
+  display: none !important;
+}
+
+.ai-trigger-btn {
+  right: 24px;
+  bottom: 24px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 32px -8px rgba(21, 22, 26, 0.28);
+}
+
+.ai-trigger-btn:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.ai-drawer {
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 28px 68px -18px rgba(21, 22, 26, 0.2);
+}
+
+.ai-drawer-head {
+  padding: 16px 20px;
+}
+
+.ai-drawer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-drawer-brand img {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+}
+
+.ai-drawer-title span {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  letter-spacing: 0;
+}
+
+.ai-drawer-wa {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--navy-tint);
+  transition: background-color 0.15s;
+}
+
+.ai-drawer-wa:hover {
+  background: #e1e6f8;
+}
+
+/* Refined rounded buttons for a more human, less boxy feel */
+.btn {
+  border-radius: 8px;
+}
+
+.cmd-trigger,
+.lang-toggle,
+.sector-tab,
+.scope-chip,
+.est-scale-btn,
+.est-module-btn,
+.demo-scenario-btn {
+  border-radius: 8px;
+}
+
+/* Keep navbar height & active indicator clean */
+.nav-links a.is-current::after {
+  bottom: -27px;
+  height: 1.5px;
+}
